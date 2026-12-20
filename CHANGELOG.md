@@ -1,5 +1,25 @@
 # 📝 更新日志
 
+### 2026年12月20日（v3.4.0 — 全站 emoji 换成 Fluent 图标、页脚与致谢）
+
+#### 🎨 图标系统
+
+- **全站替换为开源 SVG 图标**：界面里的 emoji 全部换成 Microsoft Fluent UI System Icons（MIT）内联 SVG，注册为页面顶部的 `<symbol>` 图标集，`currentColor` 跟随文字颜色，暗色模式无需额外适配
+- **主次搭配**：默认用 Fluent Regular 线性图标；Toast、状态标签（待处理 / 已读 / 已公开）、批准 / 拒绝 / 清空全部等强调位用 Filled
+- **按语境映射**：同一个 emoji 按位置分配图标，如 📋 在申请审批是清单、流水明细是收据、全部日志是列表；📬 与 📩 统一为收件箱；🔔 信息提示改为 info 图标
+- **装饰 emoji 删除**：首页标语去掉 🤩，只留“收据”图标；页脚改为纯文字“如发现 bug 或安全问题欢迎指出，不胜感激”；控制台日志里的表情也一并清掉
+
+#### 📤 导出与 favicon
+
+- **HTML / PDF 导出**：账单标题与月份标题的 📚 / 📅 换成内联 SVG 图标
+- **Markdown 导出**：概览、月份、流水明细等标题去掉 emoji，改为纯文字
+- **favicon**：从 📒 文本 data URI 换成暖橙圆角底 + 白色账本的 SVG 图标
+
+#### 🦶 页脚与 Licenses
+
+- **页脚信息**：新增一行 `© 2026 Starryeeeeee · v3.4.0 · Licenses · 关于`（版本号跟随后端常量自动更新），风格参考个人站点页脚
+- **致谢弹窗**：点击 Licenses 打开“致谢与许可”，分组列出图标（Fluent UI System Icons）、字体（霞鹜文楷屏幕版、Inter、Source Serif 4、阿里汉仪智能体、Claude Serif CJK）与运行/托管（Supabase、supabase-js、cn-font-split、GitHub Pages / Cloudflare Pages）及其许可信息
+
 ### 2026年12月20日（v3.3.10 — 启动页提示改用 Claude 字体）
 
 #### 🎨 UI / 视觉
