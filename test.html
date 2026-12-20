@@ -11,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./subset/result.css">
 <link rel="stylesheet" href="./wenkai/lxgwwenkaiscreen.css">
+<link rel="stylesheet" href="./claude/claude-boot.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* 提前应用暗色偏好，防止加载闪烁 */
@@ -216,7 +217,7 @@
 	100% { box-shadow: 0.5em 1em rgba(170,200,178,.95),  -0.5em -1em rgba(230,200,140,.95); }
   }
 
-  .boot-text{display:flex;align-items:center;gap:1px;font-size:13px;color:var(--ink-soft);letter-spacing:.02em;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;}
+  .boot-text{display:flex;align-items:center;gap:1px;font-size:13px;color:var(--ink-soft);letter-spacing:.02em;font-family:'Claude Serif CJK',-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;}
   .boot-dots{ display:inline-flex; margin-left:1px; }
   .boot-dots i{display:inline-block;font-style:normal;line-height:1;animation:bootDot 1.2s infinite ease-in-out;}
   .boot-dots i:nth-child(2){ animation-delay:.18s; }
@@ -1063,7 +1064,7 @@
 <div id="toastWrap"></div>
 
 <script>
-	const APP_VERSION = 'v3.3.9';
+	const APP_VERSION = 'v3.3.10';
 const APP_DATE = '2026年12月20日';
 
 const BOOT_TEXTS = [

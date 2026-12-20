@@ -3,7 +3,7 @@
 这是一个基于 Supabase 云数据库的班级班费公开工具，支持多角色权限、流水记账、删除审批、学期管理、反馈系统等功能。
 
 > **当前状态**：内测中 · 欢迎反馈问题与改进建议  
-> **当前版本**：v3.3.9（2026年12月20日）
+> **当前版本**：v3.3.10（2026年12月20日）
 
 ## ✨ 功能特性
 
@@ -33,6 +33,7 @@
 - **主题色作用范围**：作用于文件夹卡片、Tab、Chip、浮动按钮、顶部进度条、登录弹窗等装饰元素；班级名称保持固定色，不影响视觉重心
 - **更新字体**：阿里汉仪智能体（AliHYAiHei-Beta）用于导航标题、文件夹标签、弹窗标题等
 - **正文字体**：霞鹜文楷屏幕版（LXGW WenKai Screen），按 unicode-range 切成 97 个 woff2 分片，按需加载
+- **启动页提示字体**：Claude Serif CJK（第三方字体，本地按用到的字符裁剪成约 17KB WOFF，仅用于启动页那行提示）
 - **启动动画**：彩色粒子动画（两个矩形拉伸驱动四个彩色点穿梭），轻量、流畅、随主题亮暗自动适配
 - **苹果风 Toast**：全圆角、毛玻璃、缩放淡出
 - **按钮体系**：主按钮使用硬阴影 + 按压缩小效果；小按钮（.btn-xs）扁平化设计，仅保留按压反馈
@@ -49,7 +50,7 @@
 - 前端：HTML + 内嵌 CSS + JavaScript（单文件 SPA）
 - 数据库：Supabase (PostgreSQL + PostgREST)
 - 认证：Supabase Auth
-- 字体：Google Fonts（Inter / Source Serif 4）+ 阿里汉仪智能体 AliHYAiHei-Beta + 霞鹜文楷屏幕版 LXGW WenKai Screen
+- 字体：Google Fonts（Inter / Source Serif 4）+ 阿里汉仪智能体 AliHYAiHei-Beta + 霞鹜文楷屏幕版 LXGW WenKai Screen + Claude Serif CJK（仅启动页提示）
 - 部署：GitHub Pages / Cloudflare Pages
 
 ## 📖 使用说明

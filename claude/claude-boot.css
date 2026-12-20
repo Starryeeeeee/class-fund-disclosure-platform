@@ -1,0 +1,8 @@
+/* 启动页提示文字专用：Claude Serif CJK（本地字体裁剪，仅保留启动提示用到的字符） */
+@font-face{
+  font-family:'Claude Serif CJK';
+  src:url('./claude-serif-cjk-boot.woff') format('woff');
+  font-weight:400;
+  font-style:normal;
+  font-display:swap;
+}
