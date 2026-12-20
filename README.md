@@ -3,7 +3,7 @@
 这是一个基于 Supabase 云数据库的班级班费公开工具，支持多角色权限、流水记账、删除审批、学期管理、反馈系统等功能。
 
 > **当前状态**：内测中 · 欢迎反馈问题与改进建议  
-> **当前版本**：v3.4.0（2026年12月20日）
+> **当前版本**：v3.4.1（2026年12月20日）
 
 ## ✨ 功能特性
 
@@ -48,9 +48,36 @@
 - **返回顶部**：右下角悬浮按钮
 - **暗色模式无闪烁**：偏好通过内联脚本提前应用，加载过程不闪白
 
+## 📁 目录结构
+
+```
+index.html              # 页面骨架 + 首屏防闪烁脚本 + 资源/脚本引入
+css/app.css             # 全站样式（主题、布局、动画、弹窗）
+js/config.js            # 版本、日期、主题、角色、上传与加载参数
+js/icons.js             # Fluent 图标表 + icon()/iconSvg() + SVG Sprite 挂载
+js/api.js               # Supabase 客户端、REST 封装、数据加载与重试
+js/util.js              # Toast、弹窗、加载态、图片压缩等通用工具
+js/state.js             # DB / state、角色判断、统计与主题应用
+js/export.js            # HTML / Markdown / PDF 导出
+js/settings.js          # 设置面板、个人信息、关于与 Licenses
+js/views/home.js        # 首页与公共渲染片段
+js/views/records.js     # 主页、流水列表与筛选
+js/views/feedback.js    # 我要反馈
+js/views/edit.js        # 新增 / 修改记录与发票上传
+js/views/inbox.js       # 信箱、审批与反馈管理
+js/views/admin.js       # 管理后台子页面
+js/app.js               # 启动流程、路由、登录态与全局事件
+subset/                 # 阿里汉仪智能体字体切片
+wenkai/                 # 霞鹜文楷屏幕版字体切片
+claude/                 # 启动页提示用的 Claude Serif CJK 裁剪字体
+logo.gif                # 班级 Logo
+```
+
+`js/` 下的文件都是普通 `<script>`，按 `index.html` 末尾的顺序加载并共享全局作用域；新增脚本时注意排在依赖它的文件之后。没有构建步骤，改完直接刷新即可。
+
 ## 🛠️ 技术栈
 
-- 前端：HTML + 内嵌 CSS + JavaScript（单文件 SPA）
+- 前端：原生 HTML + CSS + JavaScript（经典脚本按序引入，无框架、无构建的多文件静态 SPA）
 - 数据库：Supabase (PostgreSQL + PostgREST)
 - 认证：Supabase Auth
 - 字体：Google Fonts（Inter / Source Serif 4）+ 阿里汉仪智能体 AliHYAiHei-Beta + 霞鹜文楷屏幕版 LXGW WenKai Screen + Claude Serif CJK（仅启动页提示）
@@ -95,6 +122,5 @@
 ### 待办
 
 - Supabase Auth 邮箱找回密码
-- 代码模块化拆分（api / state / views 分离）
 - 移动端横竖屏适配优化
 - 发票收据存储迁移至 Supabase Storage

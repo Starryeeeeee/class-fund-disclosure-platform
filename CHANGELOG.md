@@ -1,5 +1,27 @@
 # 📝 更新日志
 
+### 2026年12月20日（v3.4.1 — 代码拆分与冗余清理）
+
+#### 🧹 清理
+
+- **删除 `test.html`**：内容与 `index.html` 逐字节相同，历史上只充当新版暂存副本，没有独立代码或可借鉴内容
+
+#### 🧱 结构拆分（不改逻辑、不改布局、不改视觉）
+
+- `index.html` 从约 196KB / 3576 行降到约 6KB / 122 行，只保留页面骨架、首屏防闪烁脚本和资源引入
+- 主样式抽到 `css/app.css`（约 63KB）
+- 主脚本按职责拆分为多个普通脚本，在 `index.html` 末尾按依赖顺序加载：
+  - `js/config.js`：版本、日期、主题、角色、上传与加载参数
+  - `js/icons.js`：Fluent 图标表、`icon()` / `iconSvg()`、SVG Sprite 挂载
+  - `js/api.js`：Supabase 客户端、REST 封装、加载与重试
+  - `js/util.js`：Toast、弹窗、加载态、图片压缩等通用工具
+  - `js/state.js`：DB / state、角色判断、统计与主题应用
+  - `js/export.js`：HTML / Markdown / PDF 导出
+  - `js/settings.js`：设置面板、个人信息、关于与 Licenses
+  - `js/views/{home,records,feedback,edit,inbox,admin}.js`：各页面模板与交互
+  - `js/app.js`：启动流程、路由、登录态与全局事件
+- 仍使用经典 `<script>`，全局函数保持可用，兼容模板里的 `onclick`；未引入构建工具
+
 ### 2026年12月20日（v3.4.0 — 全站 emoji 换成 Fluent 图标、页脚与致谢）
 
 #### 🎨 图标系统
