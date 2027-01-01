@@ -3,7 +3,8 @@
 这是一个基于 Supabase 云数据库的班级班费公开工具，支持多角色权限、流水记账、删除审批、学期管理、反馈系统等功能。
 
 > **当前状态**：内测中 · 欢迎反馈问题与改进建议  
-> **当前版本**：v3.4.1（2026年12月20日）
+> **当前正式版**：v3.4.1（2026年12月20日）  
+> **当前预览版**：v3.5.0-test（`test.html`，2026年12月26日，基于 UX 调研改进，待审阅确认后拆分合并进正式站）
 
 ## ✨ 功能特性
 
@@ -53,6 +54,7 @@
 ```
 index.html              # 页面骨架 + 首屏防闪烁脚本 + 资源/脚本引入
 css/app.css             # 全站样式（主题、布局、动画、弹窗）
+test.html               # v3.5.0-test 预览版（自包含单文件，内嵌样式/脚本/依赖，仅引用本地字体切片）
 js/config.js            # 版本、日期、主题、角色、上传与加载参数
 js/icons.js             # Fluent 图标表 + icon()/iconSvg() + SVG Sprite 挂载
 js/api.js               # Supabase 客户端、REST 封装、数据加载与重试
@@ -70,7 +72,9 @@ js/app.js               # 启动流程、路由、登录态与全局事件
 subset/                 # 阿里汉仪智能体字体切片
 wenkai/                 # 霞鹜文楷屏幕版字体切片
 claude/                 # 启动页提示用的 Claude Serif CJK 裁剪字体
+fonts-transform.md      # cn-font-split 字体切片操作记录
 logo.gif                # 班级 Logo
+AGENTS.md               # 面向 AI Agent / 维护者的项目说明与协作规矩
 ```
 
 `js/` 下的文件都是普通 `<script>`，按 `index.html` 末尾的顺序加载并共享全局作用域；新增脚本时注意排在依赖它的文件之后。没有构建步骤，改完直接刷新即可。
@@ -83,6 +87,8 @@ logo.gif                # 班级 Logo
 - 字体：Google Fonts（Inter / Source Serif 4）+ 阿里汉仪智能体 AliHYAiHei-Beta + 霞鹜文楷屏幕版 LXGW WenKai Screen + Claude Serif CJK（仅启动页提示）
 - 图标：Microsoft Fluent UI System Icons（MIT，内联 SVG）
 - 部署：GitHub Pages / Cloudflare Pages
+
+> 预览版 `test.html` 不依赖任何外部 CDN：Google Fonts 与 jsDelivr 外链已去除，supabase-js v2.89.0（MIT）与 qrcode-generator v1.4.4（MIT）均已内嵌并保留许可注释；字体仍引用本地切片。
 
 ## 📖 使用说明
 
@@ -101,6 +107,13 @@ logo.gif                # 班级 Logo
 - **Cloudflare Pages**：https://class-fund-disclosure-platform.pages.dev/
 
 ## ⚠️ 当前版本说明
+
+### 预览版 v3.5.0-test（test.html）新增内容
+
+- **分享公示**：转发账本链接（支持系统分享，不支持则复制链接）
+- **公示长图海报**：Canvas 本地绘制，含汇总、占比、明细与直达二维码（qrcode-generator 纯本地计算）
+- **依赖内嵌**：supabase-js v2.89.0 内嵌，去除 Google Fonts 与 jsDelivr 外链
+- 该版本与正式站共用同一个 Supabase 生产库；审阅确认后将拆分合并回 `css/`、`js/` 细分文件，内嵌的第三方库计划拆到本地 `vendor/`
 
 ### 已实现功能
 
@@ -122,5 +135,8 @@ logo.gif                # 班级 Logo
 ### 待办
 
 - Supabase Auth 邮箱找回密码
+- 访客免登录匿名提交反馈（需在 Supabase 为 `feedbacks` 表添加受限匿名 INSERT 的 RLS 策略）
+- 回收站（`deleted_at`）与大额待复核（`review_status`）（需先在 `records` 表加列）
+- 管理员重置他人密码（需 service_role / Edge Function，前端只提供操作引导）
 - 移动端横竖屏适配优化
 - 发票收据存储迁移至 Supabase Storage
