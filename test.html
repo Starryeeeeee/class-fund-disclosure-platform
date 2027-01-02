@@ -39,9 +39,6 @@
 		--expense:#B5694A; --expense-soft:#F5E7DE;
 		--red:#B85347; --red-soft:#F7E7E4; --red-dark:#8A3A30;
 		--stamp:#B53A2D; --stamp-soft:rgba(181,58,45,.08);
-		--card-left-line:#E8824E;
-		--card-left-line-feedback:#3B6BA5;
-		--stats-left-line:#D03028;
 		--radius:10px; --radius-sm:6px;
 		--shadow-card:0 1px 0 rgba(0,0,0,.04), 0 2px 8px -2px rgba(0,0,0,.08);
 		--shadow-btn:0 1px 2px rgba(43,36,24,.06);
@@ -49,7 +46,7 @@
 		--font-sans:'LXGW WenKai Screen','LXGW WenKai','Kaiti SC',STKaiti,KaiTi,serif;
 		--font-display:'Source Serif 4','Inter',"PingFang SC","Hiragino Sans GB","Microsoft YaHei",serif;
 		--font-hand:'AliHYAiHei-Beta','PingFang SC','Microsoft YaHei',sans-serif;
-		--foot-color:#8A7666;
+		--foot-color:#76614E;
 		--pencil-1:#4E7A9B;
 		--pencil-2:#87AEC9;
 		--pencil-3:#B8D1E2;
@@ -78,9 +75,6 @@
 		--expense: #D48765; --expense-soft: #3D2B22;
 		--red: #D67A6A; --red-soft: #3D2824; --red-dark: #9A4A3E;
 		--stamp: #C96050; --stamp-soft: rgba(201,96,80,.12);
-		--card-left-line:#E8824E;
-		--card-left-line-feedback:#6B9BC7;
-		--stats-left-line:#E05048;
 		--shadow-card: 0 1px 0 rgba(0,0,0,.3), 0 2px 8px -2px rgba(0,0,0,.4);
 		--shadow-btn: 0 1px 2px rgba(0,0,0,.3);
 		--shadow-modal: 0 30px 70px -20px rgba(0,0,0,.7);
@@ -228,11 +222,7 @@
   .boot-dots i:nth-child(3){ animation-delay:.36s; }
   @keyframes bootDot{0%, 60%, 100% { transform:translateY(0); opacity:.4; } 30% { transform:translateY(-3px); opacity:1; }}
 
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px 20px 22px;box-shadow:var(--shadow-card);position:relative;transition:background .3s,border-color .3s}
-  .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--card-left-line);border-radius:var(--radius) 0 0 var(--radius);opacity:.6}
-  .card::after{content:'';position:absolute;left:3px;top:0;bottom:0;width:1px;background:var(--card-left-line);opacity:.2}
-  body.dark-mode .card::before{opacity:.5}
-  body.dark-mode .card::after{opacity:.15}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;box-shadow:var(--shadow-card);position:relative;transition:background .3s,border-color .3s}
 
   .error-card{background:#fee;border-color:#fcc;}
   .error-card h3{color:var(--ink);margin:0 0 10px;font-size:17px;}
@@ -251,14 +241,6 @@
 	background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
 	padding:24px 16px 20px;display:flex;flex-direction:column;align-items:center;
 	box-shadow:var(--shadow-card);position:relative;overflow:hidden;
-  }
-  .err-tv-card::before{
-	content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
-	background:var(--card-left-line);border-radius:var(--radius) 0 0 var(--radius);opacity:.6;
-  }
-  .err-tv-card::after{
-	content:'';position:absolute;left:3px;top:0;bottom:0;width:1px;
-	background:var(--card-left-line);opacity:.2;
   }
   .tv-frame{
 	width:280px;height:240px;display:flex;align-items:flex-end;justify-content:center;
@@ -578,7 +560,6 @@
 
   .menu-item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;cursor:pointer;box-shadow:var(--shadow-card);position:relative;transition:background .15s,border-color .25s,transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
   @media (hover:hover){.menu-item:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 8px 22px -8px rgba(92,124,147,.28)}}}
-  .menu-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);border-radius:var(--radius) 0 0 var(--radius);opacity:.5}
   .menu-item:active{background:var(--card-soft)}
 
   .feedback-item{background:rgba(255,255,255,.55);border-radius:6px;padding:12px 14px;margin-bottom:10px;position:relative;transition:background .3s}
@@ -902,8 +883,8 @@
   .radio-row{display:flex;gap:10px}
   .radio-row label{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--ink);cursor:pointer}
 
-  .appr{border:1px solid rgba(0,0,0,.08);border-left:2px solid var(--sunflower);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px;transition:border-color .3s}
-  body.dark-mode .appr{border-color:rgba(255,255,255,.08);border-left-color:var(--sunflower)}
+  .appr{border:1px solid rgba(0,0,0,.08);border-radius:var(--radius-sm);padding:14px;margin-bottom:12px;transition:border-color .3s}
+  body.dark-mode .appr{border-color:rgba(255,255,255,.08)}
   .appr .top{display:flex;justify-content:space-between;font-size:13.5px;font-variant-numeric:tabular-nums;align-items:center}
   .appr .st{font-weight:700}
   .st.pending{color:#8A6A22}
@@ -1099,10 +1080,6 @@ body.dark-mode .sync-dot.cache{background:#D9AD5A;}
 .lf-btn.lf-primary::before{display:none;}
 .lf-btn.lf-primary:hover{color:#FBF6EF;background:#2F1D12;}
 .lf-btn.lf-secondary{height:44px;}
-.home-sub-actions{display:flex;gap:8px;margin-top:4px;max-width:296px;margin-left:auto;margin-right:auto;}
-.home-sub-actions button{flex:1;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 6px;font-family:inherit;font-size:13px;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;box-shadow:var(--shadow-btn);}
-.home-sub-actions button:active{transform:translateY(1px);}
-.home-privacy{max-width:320px;margin:20px auto 0;text-align:center;font-size:12.5px;color:var(--ink-soft);line-height:1.75;}
 
 /* 登录说明与忘记密码引导 */
 .login-sub{font-size:13.5px;color:var(--ink-soft);margin:-4px 0 14px;line-height:1.7;}
@@ -1230,21 +1207,19 @@ body.dark-mode{--sticky-label:#E8C16B;}
   .stat .v{font-size:14.5px;}
 }
 
-/* 首页：标准卡片与按钮，去掉引号图标和手写装饰块 */
-.home-wrap .login-form{--lf-bg:var(--card);--lf-line:var(--line);--lf-btn-bg:var(--card);--lf-btn-fg:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:12px;padding:16px;gap:10px;align-items:stretch;}
-body.dark-mode .login-form{--lf-bg:var(--card);--lf-line:var(--line);}
-.home-wrap .login-form > p{color:var(--ink);text-shadow:none;padding-left:0;font-size:17px;letter-spacing:0;}
-.home-wrap .login-form > p > span{color:var(--ink-soft);text-shadow:none;}
-.home-wrap .login-form .lf-btn{border:1px solid var(--line);box-shadow:none;color:var(--ink);background:var(--card);}
-.home-wrap .login-form .lf-btn::before{display:none;}
-.home-wrap .login-form .lf-btn:hover{background:var(--orange-soft);color:var(--ink);}
-.home-wrap .lf-btn.lf-primary{background:#3D6F5F;border-color:#3D6F5F;color:#fff;height:46px;font-size:15px;font-weight:700;}
-.home-wrap .lf-btn.lf-primary:hover{background:#2F5A4D;color:#fff;border-color:#2F5A4D;}
-body.dark-mode .home-wrap .lf-btn.lf-primary{background:#7BB3A3;border-color:#7BB3A3;color:#1C1A18;}
-body.dark-mode .home-wrap .lf-btn.lf-primary:hover{background:#8FC2B2;border-color:#8FC2B2;color:#1C1A18;}
-.home-wrap .lf-btn.lf-secondary{height:44px;}
-.home-wrap .lf-btn.lf-secondary:hover{background:var(--orange-soft);color:var(--ink);}
-.home-wrap .home-title{margin-bottom:14px;}
+/* 首页：原版暖棕便签卡还原（去掉多余入口，校准间距与对比度） */
+.home-wrap{padding-top:26px;}
+.home-wrap .home-desc{margin:7px 0 24px;}
+body:not(.dark-mode) .home-desc{color:#766C5F;}
+.home-wrap .login-form{--lf-bg:#8F5F42;}
+body.dark-mode .home-wrap .login-form{--lf-bg:#8A6045;}
+.home-wrap .login-form > p > span{color:#FBF5EC;}
+.home-wrap .lf-btn{transition:background-color .2s,color .2s,transform .15s,box-shadow .15s;}
+.home-wrap .lf-btn.lf-primary{border-color:#2F1D12;box-shadow:4px 4px #2F1D12;height:46px;font-size:15px;font-weight:700;}
+.home-wrap .lf-btn.lf-primary:active{transform:translate(2px,2px);box-shadow:1px 1px rgba(43,36,24,.2);}
+.home-wrap .lf-btn.lf-secondary{box-shadow:4px 4px var(--lf-line);height:44px;}
+.home-wrap .lf-btn.lf-secondary:active{transform:translate(2px,2px);box-shadow:1px 1px rgba(43,36,24,.2);}
+.foot.home-foot{margin-top:38px;}
 
 /* ==================== 顶部更多菜单 ==================== */
 .nav-title{max-width:calc(100% - 224px);}
@@ -4440,7 +4415,7 @@ function exportRecordsBase(format) {
 		.stats-row .sc.income .value{color:#3F7455;}
 		.stats-row .sc.expense .value{color:#9E4E32;}
 		.month-section{margin-bottom:22px;}
-		.month-title{font-size:14px;font-weight:700;color:#8A6A22;margin-bottom:8px;padding-left:8px;border-left:3px solid #F0B23E;page-break-after:avoid;}
+		.month-title{font-size:14px;font-weight:700;color:#8A6A22;margin-bottom:8px;padding-bottom:4px;border-bottom:1px solid #E6D6B8;page-break-after:avoid;}
 		table{width:100%;border-collapse:collapse;font-size:12px;page-break-inside:auto;}
 		thead{display:table-header-group;}
 		tr{page-break-inside:avoid;}
@@ -6717,21 +6692,19 @@ function vwHome() {
   <div class="home-wrap">
     <div class="logo"><img src="logo.gif" alt="班级Logo" onerror="this.style.display='none'"></div>
     <div class="home-title">${esc(DB.settings.class_name)} 班费公示平台</div>
+    <div class="home-desc">账目公开 · 凭证可查 · 无需安装</div>
     <div class="login-form">
       ${isLoggedInUser ? `<p>你好，${esc(state.user.name)}<span>${esc(state.user.role)}</span></p>
         <button class="lf-btn lf-primary" type="button" onclick="go('main', false)">进入主页</button>
         <button class="lf-btn lf-secondary" type="button" onclick="logout()">退出登录</button>
       ` : `
+        <p><svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 4C5.4 6.1 3 9.6 3 14.2c0 3.2 2.1 5.8 5.1 5.8 2.6 0 4.5-2 4.5-4.5 0-2.4-1.8-4.3-4.2-4.3-.4 0-.9.1-1 .1.3-2.4 2.4-5.1 4.6-6.3L9.6 4zm10.4 0c-4.2 2.1-6.6 5.6-6.6 10.2 0 3.2 2.1 5.8 5.1 5.8 2.6 0 4.5-2 4.5-4.5 0-2.4-1.8-4.3-4.2-4.3-.4 0-.9.1-1 .1.3-2.4 2.4-5.1 4.6-6.3L20 4z"/></svg>欢迎查账<span>账本对全班公开，免登录直接看</span></p>
         <button class="lf-btn lf-primary" type="button" onclick="enterBrowse()">查看班费账本</button>
         <button class="lf-btn lf-secondary" type="button" onclick="openLogin()">成员登录</button>
       `}
     </div>
-    <div class="home-sub-actions">
-      <button type="button" onclick="openShareDialog()">${icon('arrow-up-right')}分享公示</button>
-      <button type="button" onclick="openLicenses()">开源致谢</button>
-    </div>
   </div>
-  <div class="foot">
+  <div class="foot home-foot">
     <div class="foot-meta">
       <span>© 2026 Starryeeeeee</span>
       <span>${APP_VERSION}</span>
