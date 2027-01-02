@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="班费公示平台——公开透明的班级班费收支流水、发票凭证与反馈系统，点开免登录直接查看">
+<meta name="description" content="班费公示平台：收支流水、发票凭证与反馈。">
 <meta name="theme-color" content="#FAF8F3">
 <meta property="og:title" content="班费公示平台 · 班级收支公开账本">
-<meta property="og:description" content="收支明细、发票凭证与公开反馈，点开链接免登录直接查看。">
+<meta property="og:description" content="收支明细、发票凭证与公开反馈。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://starryeeeeee.github.io/class-fund-disclosure-platform/">
 <meta name="twitter:card" content="summary">
@@ -1209,8 +1209,7 @@ body.dark-mode{--sticky-label:#E8C16B;}
 
 /* 首页：原版暖棕便签卡还原（去掉多余入口，校准间距与对比度） */
 .home-wrap{padding-top:26px;}
-.home-wrap .home-desc{margin:7px 0 24px;}
-body:not(.dark-mode) .home-desc{color:#766C5F;}
+.home-wrap .home-title{margin-bottom:24px;}
 .home-wrap .login-form{--lf-bg:#8F5F42;}
 body.dark-mode .home-wrap .login-form{--lf-bg:#8A6045;}
 .home-wrap .login-form > p > span{color:#FBF5EC;}
@@ -1240,6 +1239,59 @@ body.dark-mode .home-wrap .login-form{--lf-bg:#8A6045;}
 .nav-more-item .red-dot{position:static;margin-left:auto;box-shadow:none}
 #toolFab{display:none!important}
 
+/* ==================== 账簿横线内页（test 试版） ==================== */
+body{--ledger-ink:#3A2E25;--ledger-line:#DCD2C4;--ledger-line-soft:#E8E0D4;--ledger-accent:#7A4E32;--ledger-btn:#FBF8F2;--ledger-btn-line:#D2C2AE;}
+body.dark-mode{--ledger-ink:#EFEAE3;--ledger-line:#4A433B;--ledger-line-soft:#38332D;--ledger-accent:#E0B99E;--ledger-btn:#2A2724;--ledger-btn-line:#54493E;}
+.stats{background:transparent;border:none;border-top:1.5px solid var(--ledger-ink);border-bottom:1px solid var(--ledger-line);border-radius:0;box-shadow:none;padding:14px 2px 13px;margin-bottom:0;}
+.stats .stat{text-align:left;padding:0 10px;}
+.stats .stat:first-child{padding-left:2px;}
+.stats .stat:not(:first-child){border-left:none;}
+.stat .k{font-size:12px;}
+.stat .v{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC',sans-serif;font-size:19px;font-weight:700;margin-top:4px;letter-spacing:-.02em;}
+.stat.balance .v{color:var(--ink);}
+#statsArea .calc-note{text-align:right;font-size:12.5px;color:var(--ink-soft);margin:8px 2px 16px;line-height:1.7;}
+#statsArea .calc-note b{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC',sans-serif;font-size:13px;}
+.cat-box{background:transparent;border:none;border-radius:0;padding:0 2px;margin:0 0 18px;}
+.cat-bar{height:10px;border-radius:3px;}
+.cat-summary{font-size:13.5px;}
+.todo-card{background:transparent;border:none;border-radius:0;box-shadow:none;padding:0 2px;margin:10px 0 16px;}
+.todo-item{background:var(--ledger-btn);border:1px solid var(--ledger-btn-line);border-radius:8px;color:var(--ink);}
+.folder{background:none;border:none;box-shadow:none;padding:0;margin-bottom:16px;}
+.folder-tab{display:block;background:none;color:var(--ink);padding:0 2px 8px;font-family:var(--font-sans);font-size:15.5px;font-weight:700;letter-spacing:.02em;border-radius:0;}
+.folder-strip{height:1.5px;background:var(--ledger-ink);opacity:.82;width:100%;margin:0 0 2px;border-radius:0;}
+.folder-body{background:none;padding:0;border-radius:0;}
+.folder-foot{color:var(--ledger-accent);padding:4px 2px 0;font-weight:600;}
+.flow{gap:10px;padding:12px 2px;border-bottom:1px solid var(--ledger-line-soft);}
+.flow:last-child{border-bottom:none;}
+@media(hover:hover){body:not(.dark-mode) .flow:hover{background:rgba(122,78,50,.05);}body.dark-mode .flow:hover{background:rgba(255,255,255,.04);}}
+.flow .date{width:34px;font-size:11.5px;}
+.flow .date .d{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC',sans-serif;font-size:16px;font-weight:700;color:var(--ink);}
+.flow .purpose{font-size:14.5px;font-weight:600;}
+.flow .meta{font-size:12.5px;margin-top:1px;}
+.flow .amt{font-family:system-ui,-apple-system,'Segoe UI','PingFang SC',sans-serif;font-size:14.5px;}
+.month-head{position:sticky;top:60px;z-index:6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;background:var(--bg);border:none;border-bottom:1.5px solid var(--ledger-ink);border-radius:0;padding:8px 2px 6px;margin:0;font-size:13.5px;font-weight:700;box-shadow:none;}
+.month-group:first-child .month-head{margin-top:6px;}
+.month-group + .month-group .month-head{margin-top:20px;}
+.month-sub{font-size:12px;font-weight:500;color:var(--ink-soft);}
+.filters{margin-bottom:8px;gap:10px;}
+.filters .field,.filters .chip{background:var(--ledger-btn);border-color:var(--ledger-btn-line);}
+.filters .chip{color:var(--ink);border-radius:6px;}
+.filters .chip.on{background:var(--ledger-accent);border-color:var(--ledger-accent);color:#FFF9F2;}
+body.dark-mode .filters .chip.on{color:#1C1A18;}
+.filter-summary{text-align:left;color:var(--ink-soft);font-size:12.5px;margin:6px 2px 14px;}
+.action-row .action-btn,.func .action-btn,.func .btn{box-shadow:none;border-radius:8px;}
+.action-row .action-btn.teal,.func .action-btn.teal{background:var(--ledger-accent);border:1px solid var(--ledger-accent);color:#FFF9F2;}
+body.dark-mode .action-row .action-btn.teal,body.dark-mode .func .action-btn.teal{color:#1C1A18;}
+.action-row .action-btn.sunflower,.func .action-btn.sunflower,.func .btn-blue{background:var(--ledger-btn);border:1px solid var(--ledger-btn-line);color:var(--ink);}
+.func .action-btn{min-height:44px;}
+.pencil-divider{margin:26px 0 18px;}
+.pencil-divider .arrows{display:none;}
+.pencil-divider .dash{margin-left:0;height:1px;background-image:none;background:var(--ledger-line-soft);}
+.btn-feedback{background:transparent;border:1px solid var(--ledger-btn-line);color:var(--ink);box-shadow:none;font-weight:600;min-height:44px;}
+.feedback-item{background:transparent;border:none;border-bottom:1px solid var(--ledger-line-soft);border-radius:0;padding:12px 2px;margin-bottom:0;}
+.feedback-item:last-of-type{border-bottom:none;}
+.feedback-item .reply{background:transparent;border-left:2px solid var(--ledger-line);border-radius:0;padding:2px 0 2px 10px;margin-top:6px;}
+
 </style>
 </head>
 <body class="booting">
@@ -1265,7 +1317,7 @@ body.dark-mode .home-wrap .login-form{--lf-bg:#8A6045;}
 		<div class="nav-right" id="navRight"></div>
   </nav>
   <div id="content">
-  <div class="sk-status"><span class="sk-spin" aria-hidden="true"></span><span id="bootTextMsg">正在连接云端数据库</span></div>
+  <div class="sk-status"><span class="sk-spin" aria-hidden="true"></span><span id="bootTextMsg">正在加载</span></div>
   <div class="sk-stats"><div class="sk-stat sk-pulse"></div><div class="sk-stat sk-pulse"></div><div class="sk-stat sk-pulse"></div></div>
   <div class="sk-card sk-pulse"><div class="sk-line" style="width:42%"></div><div class="sk-line" style="width:78%"></div><div class="sk-line" style="width:64%"></div></div>
   <div class="sk-card sk-pulse" style="background:var(--card)"><div class="sk-line" style="width:92%"></div><div class="sk-line" style="width:85%"></div><div class="sk-line" style="width:70%"></div><div class="sk-line" style="width:60%"></div></div>
@@ -3631,10 +3683,7 @@ var qrcode = function() {
 	const APP_VERSION = 'v3.5.0-test';
 const APP_DATE = '2026年12月26日';
 const BOOT_TEXTS = [
-  '正在连接云端数据库',
-  '正在读取班级信息',
-  '正在加载流水记录',
-  '正在整理页面内容'
+  '正在加载'
 ];
 const THEMES = {
   orange: { name: '暖橙', main: '#A34F30', light: { main: '#A34F30', dark: '#853D23', soft: '#F3E4DA' }, dark:  { main: '#D67A55', dark: '#B8633F', soft: '#3D2E26' } },
@@ -3873,7 +3922,7 @@ async function loadAllData(silent = false) {
 	  if (attempt < maxAttempt) {
 		if (!silent) {
 		  const msgEl = document.getElementById('bootTextMsg');
-		  if (msgEl) msgEl.textContent = `云端响应较慢，正在重试 (${attempt}/${maxAttempt - 1})`;
+		  if (msgEl) msgEl.textContent = `加载较慢，正在重试 (${attempt}/${maxAttempt - 1})`;
 		}
 		await new Promise(res => setTimeout(res, 800 * attempt));
 		continue;
@@ -3934,9 +3983,9 @@ async function loadAllData(silent = false) {
 		</div>
 	  </div>
 	  <div class="err-text">
-		<div class="title">${icon('warning')} 连接云端失败</div>
+		<div class="title">${icon('warning')} 连接失败</div>
 		<div class="detail">${esc(lastErr ? lastErr.message : '未知错误')}</div>
-		<div class="hint">如果这是你今天第一次打开，可能是云端数据库刚从休眠中唤醒。<br>稍等几秒再试一次通常就能成功。</div>
+		<div class="hint">请检查网络后重试</div>
 		<div class="err-btns">
 		  <button class="primary" onclick="retryLoad()">立即重试</button>
 		  <button class="ghost" onclick="location.reload()">刷新页面</button>
@@ -3952,7 +4001,7 @@ async function retryLoad() {
 	<div class="boot-loading">
 	  <span class="boot-loader-orig" aria-hidden="true"></span>
 	  <div class="boot-text">
-		<span id="bootTextMsg">正在重新连接云端数据库</span><span class="boot-dots"><i>.</i><i>.</i><i>.</i></span>
+		<span id="bootTextMsg">正在重新连接</span><span class="boot-dots"><i>.</i><i>.</i><i>.</i></span>
 	  </div>
 	</div>`;
   const ok = await loadAllData();
@@ -4315,7 +4364,7 @@ function exportRecordsBase(format) {
 	  </div>
 	  <table><thead><tr><th>日期</th><th>用途</th><th>类型</th><th style="text-align:right;">金额</th><th>经手人</th></tr></thead>
 	  <tbody>${rows}</tbody></table>
-	  <div class="footer">由班费公示平台导出 · 数据来源于云端</div>
+	  <div class="footer">由班费公示平台导出</div>
 	</body></html>`;
 	downloadFile(html, `班费流水_${sem.name}_${dateStr}.html`, 'text/html');
 	toast('HTML 已导出', 'success');
@@ -4439,7 +4488,7 @@ function exportRecordsBase(format) {
 		<div class="sc expense"><div class="label">总支出</div><div class="value">¥${fmtMoney(semStats.expense)}</div></div>
 	  </div>
 	  ${bodyHtml}
-	  <div class="footer">由班费公示平台导出 · 数据来源于云端 · ${APP_VERSION}</div>
+	  <div class="footer">由班费公示平台导出 · ${APP_VERSION}</div>
 	  </body></html>`;
 
 	const iframe = document.createElement('iframe');
@@ -4579,7 +4628,7 @@ function selectMotion(enabled){
   if (seg) seg.querySelectorAll('button').forEach(b => { b.classList.toggle('active', (b.dataset.m === 'on') === enabled); });
 }
 function resetSettings(){
-  confirmAction('重置本地设置', '将把主题色、圆角、动效恢复到默认值。此操作只影响本机，不影响云端数据。', '确认重置', true, () => {
+   confirmAction('重置本地设置', '将把主题色、圆角、动效恢复为默认值。', '确认重置', true, () => {
 	localStorage.removeItem('theme_primary');
 	localStorage.removeItem('theme_radius');
 	localStorage.removeItem('theme_motion');
@@ -4665,7 +4714,7 @@ function openAbout() {
 	<div class="about-section">
 	  <div class="about-row"><span class="lbl">版本</span><span class="val">${APP_VERSION}</span></div>
 	  <div class="about-row"><span class="lbl">最近更新</span><span class="val">${APP_DATE}</span></div>
-	  <div class="about-row"><span class="lbl">了解更多</span><span class="val"><a href="https://github.com/starryeeeeee/class-fund-disclosure-platform" target="_blank">点击跳转至 GitHub 仓库</a></span></div>
+	  <div class="about-row"><span class="lbl">了解更多</span><span class="val"><a href="https://github.com/starryeeeeee/class-fund-disclosure-platform" target="_blank">GitHub 仓库</a></span></div>
 	</div>
 	<div style="display:flex;gap:10px;margin-top:20px;">
 	  <button class="btn btn-primary btn-block" onclick="closeModal()">我知道了</button>
@@ -4711,7 +4760,7 @@ function openLicenses() {
 	  <div class="lic-group-title">运行与托管</div>
 	  <div class="lic-item">
 		<div class="lic-name"><a href="https://github.com/supabase/supabase" target="_blank">Supabase</a><span class="lic-meta">Apache-2.0</span></div>
-		<div class="lic-desc">云端数据库、账号认证与 REST API</div>
+	  <div class="lic-desc">数据库、账号认证与 API</div>
 	  </div>
 	  <div class="lic-item">
 		<div class="lic-name"><a href="https://github.com/supabase/supabase-js" target="_blank">@supabase/supabase-js</a><span class="lic-meta">MIT</span></div>
@@ -4947,7 +4996,7 @@ function vwRecords() {
 
   <div class="filters">
 	<div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-	<input class="field" id="kw" placeholder="搜索用途关键词…" value="${esc(f.keyword)}" oninput="f_keyword(this.value)"></div>
+	<input class="field" id="kw" placeholder="搜索用途或经手人" value="${esc(f.keyword)}" oninput="f_keyword(this.value)"></div>
 	<div class="filter-row"><span class="chip ${f.type === 'all' ? 'on' : ''}" onclick="setType('all')">全部</span><span class="chip ${f.type === 'income' ? 'on' : ''}" onclick="setType('income')">仅收入</span><span class="chip ${f.type === 'expense' ? 'on' : ''}" onclick="setType('expense')">仅支出</span></div>
 	<div class="filter-row">${monthChips}</div>
 	<div class="filter-row"><input class="field" type="date" id="ds" value="${f.start}" onchange="f_start(this.value)"><span style="color:var(--ink-soft)">至</span><input class="field" type="date" id="de" value="${f.end}" onchange="f_end(this.value)"><button class="btn btn-ghost btn-sm" onclick="resetDate()">清除</button></div>
@@ -4970,7 +5019,7 @@ function getFilteredRecords() {
   let recs = recordsOf(sem.id);
   if (f.type !== 'all') recs = recs.filter(r => r.type === f.type);
   if (f.month !== 'all') recs = recs.filter(r => monthOf(r.date) === f.month);
-  if (f.keyword) recs = recs.filter(r => (r.purpose || '').includes(f.keyword));
+  if (f.keyword) recs = recs.filter(r => (r.purpose || '').includes(f.keyword) || (r.handler || '').includes(f.keyword));
   if (f.start) recs = recs.filter(r => r.date >= f.start);
   if (f.end) recs = recs.filter(r => r.date <= f.end);
   return recs.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
@@ -5051,7 +5100,7 @@ async function submitFeedback() {
   try {
 	await apiPost('feedbacks', feedback);
 	DB.feedbacks.push(feedback);
-	toast('反馈已提交，感谢你的建议！', 'success');
+	toast('反馈已提交', 'success');
 	back();
   } catch (e) { toast('提交失败: ' + e.message, 'error'); }
   finally { busyEnd(); }
@@ -5448,7 +5497,7 @@ async function deleteFeedback(id) {
 
 function renderMyFeedbacks() {
   const fbs = DB.feedbacks.filter(f => f.submitter_id === state.user.studentId).sort((a, b) => b.created_at - a.created_at);
-  if (!fbs.length) return emptyBox('chat', '暂无反馈，点击主页「我要反馈」提交');
+  if (!fbs.length) return emptyBox('chat', '暂无反馈');
   const statusMap = { pending: icon('clock-fill') + ' 待处理', read: icon('checkmark-circle-fill') + ' 已读', public: icon('megaphone-fill') + ' 已公开回复' };
   return fbs.map(f => `
 	<div class="appr">
@@ -5561,7 +5610,7 @@ function addSem() {
 	if (last) { defaultBal = stats(last.id).balance; }
   }
   const valAttr = (defaultBal === '' || defaultBal === null || isNaN(defaultBal)) ? '' : ` value="${defaultBal}"`;
-  openModal('新增学期', `<div class="form-line"><label>学期名称</label><input class="field" id="sn" placeholder="如：高二下"></div><div class="form-line"><label>起始余额</label><input class="field" id="sb" type="number" step="0.01" placeholder="0"${valAttr}><div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">已自动填入上一学期期末余额，可手动修改</div></div><div style="display:flex;gap:10px"><button class="btn btn-ghost btn-block" onclick="closeModal()">取消</button><button class="btn btn-primary btn-block" onclick="saveSem(null)">创建</button></div>`);
+  openModal('新增学期', `<div class="form-line"><label>学期名称</label><input class="field" id="sn" placeholder="如：高二下"></div><div class="form-line"><label>起始余额</label><input class="field" id="sb" type="number" step="0.01" placeholder="0"${valAttr}></div><div style="display:flex;gap:10px"><button class="btn btn-ghost btn-block" onclick="closeModal()">取消</button><button class="btn btn-primary btn-block" onclick="saveSem(null)">创建</button></div>`);
 }
 function editSem(id) { const s = DB.semesters.find(x => x.id === id); if (!s) return; openModal('编辑学期', `<div class="form-line"><label>学期名称</label><input class="field" id="sn" value="${esc(s.name)}"></div><div class="form-line"><label>起始余额</label><input class="field" id="sb" type="number" step="0.01" value="${s.start_balance}"></div><div style="display:flex;gap:10px"><button class="btn btn-ghost btn-block" onclick="closeModal()">取消</button><button class="btn btn-primary btn-block" onclick="saveSem('${id}')">保存</button></div>`); }
 async function saveSem(id) {
@@ -5619,7 +5668,7 @@ async function delSem(id) {
 
 function vwAccount() { if (!isAdmin()) return emptyBox('lock-closed', '暂无权限查看此页面'); return `<div class="mt" style="font-size:16px">${icon('person')} 账号管理</div><div class="card" style="margin-top:14px">${DB.accounts.map(a => `<div class="kv"><div class="k"><div class="n">${esc(a.name)}</div><div class="s">学号 ${esc(a.student_id)} · ${a.role}</div></div><button class="btn btn-ghost btn-xs" onclick="editAcc('${a.student_id}')">编辑</button>${a.student_id !== '00' ? `<button class="btn btn-red btn-xs" onclick="delAcc('${a.student_id}')">删除</button>` : ''}</div>`).join('')}<button class="btn btn-primary btn-block" style="margin-top:12px" onclick="addAcc()">+ 新增账号</button></div>`; }
 function addAcc() { if (!isAdmin()) return; openModal('新增账号', `
-  <p style="font-size:14px;color:var(--ink-soft);line-height:1.75;margin:0 0 14px;">由于安全策略限制，新增账号需前往 Supabase 后台操作：</p>
+  <p style="font-size:14px;color:var(--ink-soft);line-height:1.75;margin:0 0 14px;">新增账号需前往 Supabase 后台操作：</p>
   <ol style="font-size:13px;color:var(--ink-soft);line-height:1.9;padding-left:20px;margin:0 0 18px;">
 	<li>进入 Supabase 后台 → Authentication → Users</li>
 	<li>点击 <b>Add user</b> → <b>Create new user</b></li>
@@ -5708,13 +5757,12 @@ function vwLog() {
 	  <input type="checkbox" class="log-check" data-tbl="${l._tbl}" data-id="${esc(l.id || '')}" data-time="${l.time}" onchange="updateLogSelCount()" style="margin-top:6px;flex-shrink:0;width:16px;height:16px;cursor:pointer;">
 	  <div class="k">
 		<div class="n">${esc(l.type)} ${esc(l.action)}</div>
-		<div class="s">${esc(l.operator || l.nickname || '系统')} · ${l.detail ? esc(l.detail) : ''} · ${new Date(l.time).toLocaleString('zh-CN')}</div>
+		<div class="s">${[esc(l.operator || l.nickname || '系统'), l.detail ? esc(l.detail) : '', new Date(l.time).toLocaleString('zh-CN')].filter(Boolean).join(' · ')}</div>
 	  </div>
 	</div>
   `).join('');
 
   return `
-	<div style="text-align:center;font-size:12px;color:var(--ink-soft);margin:-4px 0 12px;">显示最近 ${allLogs.length} 条</div>
 	<div style="display:flex;gap:8px;margin-bottom:12px;">
 	  <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="deleteOldLogs()">${icon('delete')} 清除 30 天前</button>
 	  <button class="btn btn-red btn-sm" style="flex:1;" onclick="deleteAllLogs()">${icon('warning-fill')} 清空全部</button>
@@ -6164,12 +6212,12 @@ window.onload = async function() {
   loadSettings();
 
   const msgEl = document.getElementById('bootTextMsg');
-  if (msgEl) msgEl.textContent = '正在唤醒云端数据库（首次访问约需 3~10 秒）';
+  if (msgEl) msgEl.textContent = '正在加载';
 
   const slowTimer = setTimeout(() => {
 	stopBootTicker();
 	const el = document.getElementById('bootTextMsg');
-	if (el) el.textContent = '云端响应较慢，请稍候';
+	if (el) el.textContent = '加载较慢，请稍候';
   }, 3000);
 
   try {
@@ -6327,16 +6375,16 @@ function uxSecSnap() { return JSON.stringify([DB.applications, DB.feedbacks, DB.
 
 function uxSyncBadgeHTML() {
   if (state._syncing && state._cacheTime) {
-    return `<span class="sync-dot cache"></span><span>显示缓存（${uxClock(state._cacheTime).slice(0, 5)}）· 正在同步云端…</span>`;
+    return `<span class="sync-dot cache"></span><span>已显示缓存（${uxClock(state._cacheTime).slice(0, 5)}），正在同步…</span>`;
   }
   if (state._syncing) {
-    return `<span class="sync-dot cache"></span><span>正在同步最新数据…</span>`;
+    return `<span class="sync-dot cache"></span><span>正在同步…</span>`;
   }
   if (state._cacheTime) {
-    return `<span class="sync-dot cache"></span><span>当前为缓存数据 · ${uxClock(state._cacheTime).slice(0, 5)} 更新</span><button type="button" class="sync-refresh" onclick="manualRefresh()">刷新</button>`;
+    return `<span class="sync-dot cache"></span><span>缓存数据 · ${uxClock(state._cacheTime).slice(0, 5)} 更新</span><button type="button" class="sync-refresh" onclick="manualRefresh()">刷新</button>`;
   }
   if (state._cacheFailed) {
-    return `<span class="sync-dot cache"></span><span>云端连接较慢 · 上次数据 ${uxClock(_lastLoad).slice(0, 5)}</span><button type="button" class="sync-refresh" onclick="manualRefresh()">重试</button>`;
+    return `<span class="sync-dot cache"></span><span>连接较慢 · 上次数据 ${uxClock(_lastLoad).slice(0, 5)}</span><button type="button" class="sync-refresh" onclick="manualRefresh()">重试</button>`;
   }
   return '';
 }
@@ -6432,7 +6480,7 @@ async function loadAllData(silent = false) {
       console.warn(`第 ${attempt}/${maxAttempt} 次关键数据加载失败:`, e && e.message);
       if (attempt < maxAttempt) {
         const msgEl = document.getElementById('bootTextMsg');
-        if (msgEl && document.body.classList.contains('booting')) msgEl.textContent = `云端响应较慢，正在重试 (${attempt}/${maxAttempt - 1})`;
+        if (msgEl && document.body.classList.contains('booting')) msgEl.textContent = `加载较慢，正在重试 (${attempt}/${maxAttempt - 1})`;
         await new Promise(res => setTimeout(res, 700 * attempt));
       }
     }
@@ -6446,7 +6494,7 @@ async function loadAllData(silent = false) {
     if (DB.semesters.length || DB.records.length) {
       state._cacheFailed = true;
       refreshViewInPlace();
-      toast('云端暂时连接不上，已保留本地数据', 'warn', 3200);
+      toast('暂时无法连接，已显示本地数据', 'warn', 3200);
     } else {
       uxRenderLoadError(lastErr);
     }
@@ -6493,7 +6541,7 @@ function uxRenderLoadError(lastErr) {
       </div>
     </div>
     <div class="err-text">
-      <div class="title">${icon('warning')} 连接云端失败</div>
+      <div class="title">${icon('warning')} 连接失败</div>
       <div class="detail">${esc(lastErr ? lastErr.message : '未知错误')}</div>
       <div class="hint">请检查网络后重试</div>
       <div class="err-btns">
@@ -6509,7 +6557,7 @@ async function retryLoad() {
   startBootTicker();
   state._initialNavPending = true;
   window._initialTarget = state.user ? 'main' : (state.view === 'records' ? 'records' : 'main');
-  document.getElementById('content').innerHTML = uxSkeletonHTML('正在重新连接云端数据库');
+  document.getElementById('content').innerHTML = uxSkeletonHTML('正在重新连接');
   const ok = await loadAllData(false);
   if (ok) {
     _lastLoad = Date.now();
@@ -6519,13 +6567,13 @@ async function retryLoad() {
     if (state.view !== (state.user ? 'main' : (window._initialTarget || 'main'))) {
       go(state.user ? 'main' : (window._initialTarget || 'main'), false);
     }
-    toast('已连接云端数据库', 'success');
+    toast('已重新连接', 'success');
   }
 }
 
 function uxSkeletonHTML(text) {
   return `
-  <div class="sk-status"><span class="sk-spin" aria-hidden="true"></span><span id="bootTextMsg">${esc(text || '正在连接云端数据库')}</span></div>
+  <div class="sk-status"><span class="sk-spin" aria-hidden="true"></span><span id="bootTextMsg">${esc(text || '正在加载')}</span></div>
   <div class="sk-stats"><div class="sk-stat sk-pulse"></div><div class="sk-stat sk-pulse"></div><div class="sk-stat sk-pulse"></div></div>
   <div class="sk-card sk-pulse"><div class="sk-line" style="width:42%"></div><div class="sk-line" style="width:78%"></div><div class="sk-line" style="width:64%"></div></div>
   <div class="sk-card sk-pulse" style="background:var(--card)"><div class="sk-line" style="width:92%"></div><div class="sk-line" style="width:85%"></div><div class="sk-line" style="width:70%"></div><div class="sk-line" style="width:60%"></div></div>`;
@@ -6542,7 +6590,7 @@ async function silentRefresh(force = false) {
   topbar('loading');
   try {
     const ok = await loadAllData(true);
-    if (force) toast(ok ? '已同步最新数据' : '云端响应较慢，请稍后再试', ok ? 'success' : 'warn');
+    if (force) toast(ok ? '已同步最新数据' : '同步较慢，请稍后再试', ok ? 'success' : 'warn');
   } catch (e) {
     if (force) toast('同步失败，请检查网络', 'error');
   } finally {
@@ -6660,7 +6708,7 @@ window.onload = async function() {
     go(target, false);
   } else {
     const msgEl = document.getElementById('bootTextMsg');
-    if (msgEl) msgEl.textContent = '正在连接云端数据库';
+    if (msgEl) msgEl.textContent = '正在加载';
   }
 
   const sessionP = restoreSession();
@@ -6678,11 +6726,11 @@ window.onload = async function() {
     if (state.user && state.view === 'home') go('main', false);
     else refreshViewInPlace();
   } else {
-    uxRenderLoadError(new Error('连接云端超时，请点击下方按钮重试'));
+    uxRenderLoadError(new Error('连接超时，请重试'));
   }
   updateRedDots();
   updateSyncBadge();
-  console.log('班费平台启动成功（test 预览）！版本 ' + APP_VERSION);
+  console.log('班费平台已启动 ' + APP_VERSION);
 };
 
 /* ---------- 3. 首页、登录、统计与流水展示 ---------- */
@@ -6692,13 +6740,12 @@ function vwHome() {
   <div class="home-wrap">
     <div class="logo"><img src="logo.gif" alt="班级Logo" onerror="this.style.display='none'"></div>
     <div class="home-title">${esc(DB.settings.class_name)} 班费公示平台</div>
-    <div class="home-desc">账目公开 · 凭证可查 · 无需安装</div>
     <div class="login-form">
       ${isLoggedInUser ? `<p>你好，${esc(state.user.name)}<span>${esc(state.user.role)}</span></p>
         <button class="lf-btn lf-primary" type="button" onclick="go('main', false)">进入主页</button>
         <button class="lf-btn lf-secondary" type="button" onclick="logout()">退出登录</button>
       ` : `
-        <p><svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 4C5.4 6.1 3 9.6 3 14.2c0 3.2 2.1 5.8 5.1 5.8 2.6 0 4.5-2 4.5-4.5 0-2.4-1.8-4.3-4.2-4.3-.4 0-.9.1-1 .1.3-2.4 2.4-5.1 4.6-6.3L9.6 4zm10.4 0c-4.2 2.1-6.6 5.6-6.6 10.2 0 3.2 2.1 5.8 5.1 5.8 2.6 0 4.5-2 4.5-4.5 0-2.4-1.8-4.3-4.2-4.3-.4 0-.9.1-1 .1.3-2.4 2.4-5.1 4.6-6.3L20 4z"/></svg>欢迎查账<span>账本对全班公开，免登录直接看</span></p>
+        <p><svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 4C5.4 6.1 3 9.6 3 14.2c0 3.2 2.1 5.8 5.1 5.8 2.6 0 4.5-2 4.5-4.5 0-2.4-1.8-4.3-4.2-4.3-.4 0-.9.1-1 .1.3-2.4 2.4-5.1 4.6-6.3L9.6 4zm10.4 0c-4.2 2.1-6.6 5.6-6.6 10.2 0 3.2 2.1 5.8 5.1 5.8 2.6 0 4.5-2 4.5-4.5 0-2.4-1.8-4.3-4.2-4.3-.4 0-.9.1-1 .1.3-2.4 2.4-5.1 4.6-6.3L20 4z"/></svg>欢迎查账</p>
         <button class="lf-btn lf-primary" type="button" onclick="enterBrowse()">查看班费账本</button>
         <button class="lf-btn lf-secondary" type="button" onclick="openLogin()">成员登录</button>
       `}
@@ -6949,7 +6996,7 @@ function vwRecords() {
 
   <div class="filters">
     <div class="search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-      <input class="field" id="kw" placeholder="搜索用途关键词…" value="${esc(f.keyword)}" oninput="f_keyword(this.value)"></div>
+      <input class="field" id="kw" placeholder="搜索用途或经手人" value="${esc(f.keyword)}" oninput="f_keyword(this.value)"></div>
     <div class="filter-row"><span class="chip ${f.type === 'all' ? 'on' : ''}" onclick="setType('all')">全部</span><span class="chip ${f.type === 'income' ? 'on' : ''}" onclick="setType('income')">仅收入</span><span class="chip ${f.type === 'expense' ? 'on' : ''}" onclick="setType('expense')">仅支出</span></div>
     <div class="filter-row filter-months">${monthChips}</div>
     <div class="filter-row date-filter-row"><input class="field" type="date" id="ds" value="${f.start}" onchange="f_start(this.value)" aria-label="开始日期"><span class="date-sep" style="color:var(--ink-soft)">至</span><input class="field" type="date" id="de" value="${f.end}" onchange="f_end(this.value)" aria-label="结束日期"><button class="btn btn-ghost btn-sm date-clear" onclick="resetDate()">清除</button></div>
@@ -7054,7 +7101,6 @@ function openResetPwdGuide(sid) {
 function openLicenses() {
   openModal('Licenses', `
     <div class="about-title">致谢与许可</div>
-    <div class="about-sub">这个小站用到了一些开源项目、字体与服务，在此一并致谢。</div>
     <div class="lic-group">
       <div class="lic-group-title">图标与界面资源</div>
       <div class="lic-item">
@@ -7063,18 +7109,18 @@ function openLicenses() {
       </div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank">qrcode-generator</a><span class="lic-meta">MIT</span></div>
-        <div class="lic-desc">公示长图海报中的账本二维码生成（Kazuhiko Arase，纯本地计算）</div>
+        <div class="lic-desc">公示长图海报中的二维码生成（Kazuhiko Arase）</div>
       </div>
     </div>
     <div class="lic-group">
       <div class="lic-group-title">字体</div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/lxgw/LxgwWenKai" target="_blank">霞鹜文楷屏幕版 LXGW WenKai Screen</a><span class="lic-meta">SIL OFL 1.1</span></div>
-        <div class="lic-desc">正文与海报字体 · 本地 woff2 分片加载，不依赖 Google Fonts</div>
+        <div class="lic-desc">正文与海报字体</div>
       </div>
       <div class="lic-item">
         <div class="lic-name">阿里汉仪智能体 AliHYAiHei-Beta<span class="lic-meta">免费字体</span></div>
-        <div class="lic-desc">导航、文件夹标签与弹窗标题 · 版权归汉仪字库与阿里巴巴所有；分片由 cn-font-split 生成</div>
+        <div class="lic-desc">导航、文件夹标签与弹窗标题 · 版权归汉仪字库与阿里巴巴所有</div>
       </div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/kelsuita/claude-serif" target="_blank">Claude Serif CJK（第三方字体）</a><span class="lic-meta">部分 SIL OFL 1.1</span></div>
@@ -7085,19 +7131,19 @@ function openLicenses() {
       <div class="lic-group-title">运行与托管</div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/supabase/supabase" target="_blank">Supabase</a><span class="lic-meta">Apache-2.0</span></div>
-        <div class="lic-desc">云端数据库、账号认证与 REST API</div>
+        <div class="lic-desc">数据库、账号认证与 API</div>
       </div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/supabase/supabase-js" target="_blank">@supabase/supabase-js</a><span class="lic-meta">MIT</span></div>
-        <div class="lic-desc">前端客户端库（本预览页已内嵌 UMD 版本，无外部 CDN 阻塞）</div>
+        <div class="lic-desc">前端客户端库</div>
       </div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/KonghaYao/cn-font-split" target="_blank">cn-font-split</a><span class="lic-meta">Apache-2.0</span></div>
-        <div class="lic-desc">字体切片工具（用于生成 AliHYAiHei-Beta 的 woff2 分片）</div>
+        <div class="lic-desc">字体切片工具</div>
       </div>
       <div class="lic-item">
         <div class="lic-name">GitHub Pages · Cloudflare Pages<span class="lic-meta">托管服务</span></div>
-        <div class="lic-desc">静态页面部署与分发</div>
+        <div class="lic-desc">页面托管</div>
       </div>
     </div>
     <div class="lic-foot">班费公示平台前端代码版权归 Starryeeeeee 所有。<br>以上项目的版权归各自作者所有，完整许可条款以对应仓库为准。</div>
@@ -7399,7 +7445,7 @@ function uxShareText() {
     `总收入：¥${fmtMoney(s.income)}　总支出：¥${fmtMoney(s.expense)}`,
     `当前结余：¥${fmtMoney(s.balance)}`,
     `${Number(curM.slice(5))}月小结：收 ¥${fmtMoney(mInc)} · 支 ¥${fmtMoney(mExp)}（共 ${mRecs.length} 笔）`,
-    `明细与发票凭证可点链接免登录查看：`,
+    `明细与发票凭证：`,
     uxPublicUrl()
   ];
   return lines.join('\n');
@@ -7407,7 +7453,7 @@ function uxShareText() {
 
 async function copyPublicSummary() {
   const ok = await uxCopyText(uxShareText());
-  toast(ok ? '公示文案已复制，可直接粘贴到班级群' : '复制失败，请长按文案手动复制', ok ? 'success' : 'warn', 3000);
+  toast(ok ? '已复制公示文案' : '复制失败，请长按文案手动复制', ok ? 'success' : 'warn', 3000);
 }
 async function copyPublicLink() {
   const ok = await uxCopyText(uxPublicUrl());
@@ -7417,7 +7463,7 @@ async function sharePublicLink() {
   const url = uxPublicUrl();
   if (navigator.share) {
     try {
-      await navigator.share({ title: `${(DB.settings && DB.settings.class_name) || ''} 班费公示平台`, text: '班费收支明细与凭证公开，点链接免登录直接查看：', url });
+      await navigator.share({ title: `${(DB.settings && DB.settings.class_name) || ''} 班费公示平台`, text: '班费收支明细与凭证：', url });
       return;
     } catch (e) { if (e && e.name === 'AbortError') return; }
   }
@@ -7629,7 +7675,7 @@ async function buildPosterCanvas() {
   y += kpiH;
   ctx.fillStyle = '#6B6458';
   ctx.font = `400 15px ${fontBody}`;
-  ctx.fillText(`口径：结余 = 期初 ¥${fmtMoney(startBal)} + 收入 − 支出　·　本学期共 ${allRecs.length} 笔有效流水`, PAD, y + 12);
+  ctx.fillText(`本学期共 ${allRecs.length} 笔流水`, PAD, y + 12);
   y += calcH;
 
   // 支出去向
@@ -7672,7 +7718,7 @@ async function buildPosterCanvas() {
   if (groups.length) {
     ctx.fillStyle = '#2B2A27';
     ctx.font = `700 21px ${fontBody}`;
-    ctx.fillText(`月度收支小计${allRecs.length ? '' : ''}`, PAD, y + 26);
+    ctx.fillText('月度收支小计', PAD, y + 26);
     if (groups.length < groupRecordsByMonth(allRecs).length) {
       ctx.fillStyle = '#6B6458';
       ctx.font = `400 14px ${fontBody}`;
@@ -7716,7 +7762,7 @@ async function buildPosterCanvas() {
   ctx.fillStyle = '#6B6458';
   ctx.font = `400 14px ${fontBody}`;
   ctx.textAlign = 'right';
-  ctx.fillText(recent.length ? '按日期倒序' : '', W - PAD, y + 26);
+  ctx.fillText('', W - PAD, y + 26);
   ctx.textAlign = 'left';
   y += 44;
   if (!recent.length) {
@@ -7790,18 +7836,17 @@ async function buildPosterCanvas() {
   ctx.fillText('扫码免登录查看完整账本', tx, y + 42);
   ctx.fillStyle = '#2B2A27';
   ctx.font = `400 16px ${fontBody}`;
-  ctx.fillText('含全部历史明细、发票凭证与反馈', tx, y + 76);
   ctx.fillStyle = '#6B6458';
   ctx.font = `400 13px ${fontBody}`;
-  ctx.fillText(qrOk ? '由班费公示平台生成 · 数据公开透明' : '公开账本见班级群链接', tx, y + 110);
-  ctx.fillText(`版本 ${APP_VERSION.replace('-test', '')} · 仅供班级内部公示核对`, tx, y + 134);
+  ctx.fillText(qrOk ? '由班费公示平台生成' : '公开账本见班级群链接', tx, y + 110);
+  ctx.fillText(`版本 ${APP_VERSION.replace('-test', '')}`, tx, y + 134);
 
   return canvas;
 }
 
 async function openPosterPreview() {
   openModal('公示长图海报', `
-    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 8px;">正在排版并绘制二维码…</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 8px;">正在生成…</p>
   `);
   try {
     const canvas = await buildPosterCanvas();
