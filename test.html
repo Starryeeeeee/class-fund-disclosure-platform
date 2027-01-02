@@ -1317,7 +1317,7 @@ body.dark-mode .action-row .action-btn.teal,body.dark-mode .func .action-btn.tea
 		<div class="nav-right" id="navRight"></div>
   </nav>
   <div id="content">
-  <div class="sk-status"><span class="sk-spin" aria-hidden="true"></span><span id="bootTextMsg">正在加载</span></div>
+  <div class="sk-status"><span class="sk-spin" aria-hidden="true"></span><span id="bootTextMsg">正在连接云端数据库</span></div>
   <div class="sk-stats"><div class="sk-stat sk-pulse"></div><div class="sk-stat sk-pulse"></div><div class="sk-stat sk-pulse"></div></div>
   <div class="sk-card sk-pulse"><div class="sk-line" style="width:42%"></div><div class="sk-line" style="width:78%"></div><div class="sk-line" style="width:64%"></div></div>
   <div class="sk-card sk-pulse" style="background:var(--card)"><div class="sk-line" style="width:92%"></div><div class="sk-line" style="width:85%"></div><div class="sk-line" style="width:70%"></div><div class="sk-line" style="width:60%"></div></div>
@@ -3683,7 +3683,10 @@ var qrcode = function() {
 	const APP_VERSION = 'v3.5.0-test';
 const APP_DATE = '2026年12月26日';
 const BOOT_TEXTS = [
-  '正在加载'
+  '正在连接云端数据库',
+  '正在读取班级信息',
+  '正在加载流水记录',
+  '正在整理页面内容'
 ];
 const THEMES = {
   orange: { name: '暖橙', main: '#A34F30', light: { main: '#A34F30', dark: '#853D23', soft: '#F3E4DA' }, dark:  { main: '#D67A55', dark: '#B8633F', soft: '#3D2E26' } },
@@ -3922,7 +3925,7 @@ async function loadAllData(silent = false) {
 	  if (attempt < maxAttempt) {
 		if (!silent) {
 		  const msgEl = document.getElementById('bootTextMsg');
-		  if (msgEl) msgEl.textContent = `加载较慢，正在重试 (${attempt}/${maxAttempt - 1})`;
+		  if (msgEl) msgEl.textContent = `云端响应较慢，正在重试 (${attempt}/${maxAttempt - 1})`;
 		}
 		await new Promise(res => setTimeout(res, 800 * attempt));
 		continue;
@@ -3983,9 +3986,9 @@ async function loadAllData(silent = false) {
 		</div>
 	  </div>
 	  <div class="err-text">
-		<div class="title">${icon('warning')} 连接失败</div>
+		<div class="title">${icon('warning')} 连接云端失败</div>
 		<div class="detail">${esc(lastErr ? lastErr.message : '未知错误')}</div>
-		<div class="hint">请检查网络后重试</div>
+		<div class="hint">如果这是你今天第一次打开，可能是云端数据库刚从休眠中唤醒。<br>稍等几秒再试一次通常就能成功。</div>
 		<div class="err-btns">
 		  <button class="primary" onclick="retryLoad()">立即重试</button>
 		  <button class="ghost" onclick="location.reload()">刷新页面</button>
@@ -4001,7 +4004,7 @@ async function retryLoad() {
 	<div class="boot-loading">
 	  <span class="boot-loader-orig" aria-hidden="true"></span>
 	  <div class="boot-text">
-		<span id="bootTextMsg">正在重新连接</span><span class="boot-dots"><i>.</i><i>.</i><i>.</i></span>
+		<span id="bootTextMsg">正在重新连接云端数据库</span><span class="boot-dots"><i>.</i><i>.</i><i>.</i></span>
 	  </div>
 	</div>`;
   const ok = await loadAllData();
@@ -4760,7 +4763,7 @@ function openLicenses() {
 	  <div class="lic-group-title">运行与托管</div>
 	  <div class="lic-item">
 		<div class="lic-name"><a href="https://github.com/supabase/supabase" target="_blank">Supabase</a><span class="lic-meta">Apache-2.0</span></div>
-	  <div class="lic-desc">数据库、账号认证与 API</div>
+		<div class="lic-desc">云端数据库、账号认证与 REST API</div>
 	  </div>
 	  <div class="lic-item">
 		<div class="lic-name"><a href="https://github.com/supabase/supabase-js" target="_blank">@supabase/supabase-js</a><span class="lic-meta">MIT</span></div>
@@ -6212,12 +6215,12 @@ window.onload = async function() {
   loadSettings();
 
   const msgEl = document.getElementById('bootTextMsg');
-  if (msgEl) msgEl.textContent = '正在加载';
+  if (msgEl) msgEl.textContent = '正在唤醒云端数据库（首次访问约需 3~10 秒）';
 
   const slowTimer = setTimeout(() => {
 	stopBootTicker();
 	const el = document.getElementById('bootTextMsg');
-	if (el) el.textContent = '加载较慢，请稍候';
+	if (el) el.textContent = '云端响应较慢，请稍候';
   }, 3000);
 
   try {
@@ -6375,16 +6378,16 @@ function uxSecSnap() { return JSON.stringify([DB.applications, DB.feedbacks, DB.
 
 function uxSyncBadgeHTML() {
   if (state._syncing && state._cacheTime) {
-    return `<span class="sync-dot cache"></span><span>已显示缓存（${uxClock(state._cacheTime).slice(0, 5)}），正在同步…</span>`;
+    return `<span class="sync-dot cache"></span><span>显示缓存（${uxClock(state._cacheTime).slice(0, 5)}）· 正在同步云端…</span>`;
   }
   if (state._syncing) {
-    return `<span class="sync-dot cache"></span><span>正在同步…</span>`;
+    return `<span class="sync-dot cache"></span><span>正在同步最新数据…</span>`;
   }
   if (state._cacheTime) {
-    return `<span class="sync-dot cache"></span><span>缓存数据 · ${uxClock(state._cacheTime).slice(0, 5)} 更新</span><button type="button" class="sync-refresh" onclick="manualRefresh()">刷新</button>`;
+    return `<span class="sync-dot cache"></span><span>当前为缓存数据 · ${uxClock(state._cacheTime).slice(0, 5)} 更新</span><button type="button" class="sync-refresh" onclick="manualRefresh()">刷新</button>`;
   }
   if (state._cacheFailed) {
-    return `<span class="sync-dot cache"></span><span>连接较慢 · 上次数据 ${uxClock(_lastLoad).slice(0, 5)}</span><button type="button" class="sync-refresh" onclick="manualRefresh()">重试</button>`;
+    return `<span class="sync-dot cache"></span><span>云端连接较慢 · 上次数据 ${uxClock(_lastLoad).slice(0, 5)}</span><button type="button" class="sync-refresh" onclick="manualRefresh()">重试</button>`;
   }
   return '';
 }
@@ -6480,7 +6483,7 @@ async function loadAllData(silent = false) {
       console.warn(`第 ${attempt}/${maxAttempt} 次关键数据加载失败:`, e && e.message);
       if (attempt < maxAttempt) {
         const msgEl = document.getElementById('bootTextMsg');
-        if (msgEl && document.body.classList.contains('booting')) msgEl.textContent = `加载较慢，正在重试 (${attempt}/${maxAttempt - 1})`;
+        if (msgEl && document.body.classList.contains('booting')) msgEl.textContent = `云端响应较慢，正在重试 (${attempt}/${maxAttempt - 1})`;
         await new Promise(res => setTimeout(res, 700 * attempt));
       }
     }
@@ -6494,7 +6497,7 @@ async function loadAllData(silent = false) {
     if (DB.semesters.length || DB.records.length) {
       state._cacheFailed = true;
       refreshViewInPlace();
-      toast('暂时无法连接，已显示本地数据', 'warn', 3200);
+      toast('云端暂时连接不上，已保留本地数据', 'warn', 3200);
     } else {
       uxRenderLoadError(lastErr);
     }
@@ -6541,7 +6544,7 @@ function uxRenderLoadError(lastErr) {
       </div>
     </div>
     <div class="err-text">
-      <div class="title">${icon('warning')} 连接失败</div>
+      <div class="title">${icon('warning')} 连接云端失败</div>
       <div class="detail">${esc(lastErr ? lastErr.message : '未知错误')}</div>
       <div class="hint">请检查网络后重试</div>
       <div class="err-btns">
@@ -6557,7 +6560,7 @@ async function retryLoad() {
   startBootTicker();
   state._initialNavPending = true;
   window._initialTarget = state.user ? 'main' : (state.view === 'records' ? 'records' : 'main');
-  document.getElementById('content').innerHTML = uxSkeletonHTML('正在重新连接');
+  document.getElementById('content').innerHTML = uxSkeletonHTML('正在重新连接云端数据库');
   const ok = await loadAllData(false);
   if (ok) {
     _lastLoad = Date.now();
@@ -6567,13 +6570,13 @@ async function retryLoad() {
     if (state.view !== (state.user ? 'main' : (window._initialTarget || 'main'))) {
       go(state.user ? 'main' : (window._initialTarget || 'main'), false);
     }
-    toast('已重新连接', 'success');
+    toast('已连接云端数据库', 'success');
   }
 }
 
 function uxSkeletonHTML(text) {
   return `
-  <div class="sk-status"><span class="sk-spin" aria-hidden="true"></span><span id="bootTextMsg">${esc(text || '正在加载')}</span></div>
+  <div class="sk-status"><span class="sk-spin" aria-hidden="true"></span><span id="bootTextMsg">${esc(text || '正在连接云端数据库')}</span></div>
   <div class="sk-stats"><div class="sk-stat sk-pulse"></div><div class="sk-stat sk-pulse"></div><div class="sk-stat sk-pulse"></div></div>
   <div class="sk-card sk-pulse"><div class="sk-line" style="width:42%"></div><div class="sk-line" style="width:78%"></div><div class="sk-line" style="width:64%"></div></div>
   <div class="sk-card sk-pulse" style="background:var(--card)"><div class="sk-line" style="width:92%"></div><div class="sk-line" style="width:85%"></div><div class="sk-line" style="width:70%"></div><div class="sk-line" style="width:60%"></div></div>`;
@@ -6590,7 +6593,7 @@ async function silentRefresh(force = false) {
   topbar('loading');
   try {
     const ok = await loadAllData(true);
-    if (force) toast(ok ? '已同步最新数据' : '同步较慢，请稍后再试', ok ? 'success' : 'warn');
+    if (force) toast(ok ? '已同步最新数据' : '云端响应较慢，请稍后再试', ok ? 'success' : 'warn');
   } catch (e) {
     if (force) toast('同步失败，请检查网络', 'error');
   } finally {
@@ -6708,7 +6711,7 @@ window.onload = async function() {
     go(target, false);
   } else {
     const msgEl = document.getElementById('bootTextMsg');
-    if (msgEl) msgEl.textContent = '正在加载';
+    if (msgEl) msgEl.textContent = '正在连接云端数据库';
   }
 
   const sessionP = restoreSession();
@@ -6726,11 +6729,11 @@ window.onload = async function() {
     if (state.user && state.view === 'home') go('main', false);
     else refreshViewInPlace();
   } else {
-    uxRenderLoadError(new Error('连接超时，请重试'));
+    uxRenderLoadError(new Error('连接云端超时，请点击下方按钮重试'));
   }
   updateRedDots();
   updateSyncBadge();
-  console.log('班费平台已启动 ' + APP_VERSION);
+  console.log('班费平台启动成功（test 预览）！版本 ' + APP_VERSION);
 };
 
 /* ---------- 3. 首页、登录、统计与流水展示 ---------- */
@@ -7101,6 +7104,7 @@ function openResetPwdGuide(sid) {
 function openLicenses() {
   openModal('Licenses', `
     <div class="about-title">致谢与许可</div>
+    <div class="about-sub">这个小站用到了一些开源项目、字体与服务，在此一并致谢。</div>
     <div class="lic-group">
       <div class="lic-group-title">图标与界面资源</div>
       <div class="lic-item">
@@ -7109,18 +7113,18 @@ function openLicenses() {
       </div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank">qrcode-generator</a><span class="lic-meta">MIT</span></div>
-        <div class="lic-desc">公示长图海报中的二维码生成（Kazuhiko Arase）</div>
+        <div class="lic-desc">公示长图海报中的账本二维码生成（Kazuhiko Arase，纯本地计算）</div>
       </div>
     </div>
     <div class="lic-group">
       <div class="lic-group-title">字体</div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/lxgw/LxgwWenKai" target="_blank">霞鹜文楷屏幕版 LXGW WenKai Screen</a><span class="lic-meta">SIL OFL 1.1</span></div>
-        <div class="lic-desc">正文与海报字体</div>
+        <div class="lic-desc">正文与海报字体 · 本地 woff2 分片加载，不依赖 Google Fonts</div>
       </div>
       <div class="lic-item">
         <div class="lic-name">阿里汉仪智能体 AliHYAiHei-Beta<span class="lic-meta">免费字体</span></div>
-        <div class="lic-desc">导航、文件夹标签与弹窗标题 · 版权归汉仪字库与阿里巴巴所有</div>
+        <div class="lic-desc">导航、文件夹标签与弹窗标题 · 版权归汉仪字库与阿里巴巴所有；分片由 cn-font-split 生成</div>
       </div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/kelsuita/claude-serif" target="_blank">Claude Serif CJK（第三方字体）</a><span class="lic-meta">部分 SIL OFL 1.1</span></div>
@@ -7131,19 +7135,19 @@ function openLicenses() {
       <div class="lic-group-title">运行与托管</div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/supabase/supabase" target="_blank">Supabase</a><span class="lic-meta">Apache-2.0</span></div>
-        <div class="lic-desc">数据库、账号认证与 API</div>
+        <div class="lic-desc">云端数据库、账号认证与 REST API</div>
       </div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/supabase/supabase-js" target="_blank">@supabase/supabase-js</a><span class="lic-meta">MIT</span></div>
-        <div class="lic-desc">前端客户端库</div>
+        <div class="lic-desc">前端客户端库（本预览页已内嵌 UMD 版本，无外部 CDN 阻塞）</div>
       </div>
       <div class="lic-item">
         <div class="lic-name"><a href="https://github.com/KonghaYao/cn-font-split" target="_blank">cn-font-split</a><span class="lic-meta">Apache-2.0</span></div>
-        <div class="lic-desc">字体切片工具</div>
+        <div class="lic-desc">字体切片工具（用于生成 AliHYAiHei-Beta 的 woff2 分片）</div>
       </div>
       <div class="lic-item">
         <div class="lic-name">GitHub Pages · Cloudflare Pages<span class="lic-meta">托管服务</span></div>
-        <div class="lic-desc">页面托管</div>
+        <div class="lic-desc">静态页面部署与分发</div>
       </div>
     </div>
     <div class="lic-foot">班费公示平台前端代码版权归 Starryeeeeee 所有。<br>以上项目的版权归各自作者所有，完整许可条款以对应仓库为准。</div>
@@ -7846,7 +7850,7 @@ async function buildPosterCanvas() {
 
 async function openPosterPreview() {
   openModal('公示长图海报', `
-    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 8px;">正在生成…</p>
+    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 8px;">正在排版并绘制二维码…</p>
   `);
   try {
     const canvas = await buildPosterCanvas();
