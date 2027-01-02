@@ -535,11 +535,11 @@
   body.dark-mode .login-form .lf-sep > div{ background-color: rgba(255,255,255,.28); }
   .login-form .lf-sep > span{color: rgba(74,47,30,.85);font-family: "Inter", sans-serif;font-weight: 800;font-size: 13px;letter-spacing: 2px;transition: color .4s;}
   body.dark-mode .login-form .lf-sep > span{ color: rgba(255,255,255,.6); }
-  .login-form .lf-btn{display: flex; justify-content: center; align-items: center; gap: 5px;padding: 0 15px; width: 100%; height: 38px;border-radius: 5px;border: 2px solid var(--lf-line);background-color: var(--lf-btn-bg);box-shadow: 4px 4px var(--lf-line);font-size: 14px; font-weight: 600;color: var(--lf-btn-fg);cursor: pointer;transition: color .2s, transform .15s, box-shadow .15s, background-color .4s, border-color .4s;position: relative; overflow: hidden; z-index: 1;font-family: "Inter", "PingFang SC", sans-serif;}
+  .login-form .lf-btn{display: flex; justify-content: center; align-items: center; gap: 5px;padding: 0 15px; width: 100%; height: 38px;border-radius: 5px;border: 2px solid var(--lf-line);background-color: var(--lf-btn-bg);box-shadow: 0 1px 3px rgba(43,36,24,.10);font-size: 14px; font-weight: 600;color: var(--lf-btn-fg);cursor: pointer;transition: color .2s, transform .15s, box-shadow .15s, background-color .4s, border-color .4s;position: relative; overflow: hidden; z-index: 1;font-family: "Inter", "PingFang SC", sans-serif;}
   .login-form .lf-btn::before{content: "";position: absolute; top: 0; left: 0;height: 100%; width: 0;background-color: var(--lf-line);z-index: -1;transition: width .25s ease;}
   .login-form .lf-btn:hover{ color: #fff; }
   .login-form .lf-btn:hover::before{ width: 100%; }
-  .login-form .lf-btn:active{transform: translate(4px, 4px);box-shadow: 0 0 0 0 var(--lf-line);}
+  .login-form .lf-btn:active{transform: none;box-shadow: 0 1px 3px rgba(43,36,24,.06);}
 
   .sticky-notice-wrap{position: relative;max-width: 420px;margin: 30px 0 22px;}
   .sticky-notice-wrap .tape{position: absolute;top: -10px; left: 50%;transform: translateX(-50%) rotate(-2.5deg);width: 88px; height: 24px;background: linear-gradient(180deg, var(--sticky-tape-1), var(--sticky-tape-2));border-left: 1px dashed var(--sticky-tape-line);border-right: 1px dashed var(--sticky-tape-line);box-shadow: 0 2px 5px rgba(120,90,40,.18);pointer-events: none;z-index: 3;}
@@ -550,15 +550,15 @@
   .sticky-notice .ns-label{font-family: var(--font-hand);font-size: 17px;font-weight: 400;letter-spacing: .16em;color: var(--sticky-label);margin-bottom: 8px;}
   .sticky-notice .ns-text{font-size: 15px;line-height: 1.78;color: var(--sticky-text);white-space: pre-wrap;}
   .sticky-notice .ns-ack{text-align: right;margin-top: 14px;padding-right: 4px;}
-  .sticky-notice .ns-ack button{background: var(--orange);color: #fff;border: none;font-family: inherit;font-size: 12.5px;font-weight: 600;padding: 7px 16px;border-radius: 6px;cursor: pointer;transition: transform .12s, box-shadow .12s, background .15s;box-shadow: 3px 3px 0 0 var(--orange-dark);}
-  .sticky-notice .ns-ack button:active{background: var(--orange-dark);transform: translate(3px, 3px);box-shadow: 0 0 0 0;}
+  .sticky-notice .ns-ack button{background: var(--orange);color: #fff;border: none;font-family: inherit;font-size: 12.5px;font-weight: 600;padding: 7px 16px;border-radius: 6px;cursor: pointer;transition: box-shadow .12s, background .15s;box-shadow: 0 1px 2px rgba(43,36,24,.10);}
+  .sticky-notice .ns-ack button:active{background: var(--orange-dark);transform: none;box-shadow: none;}
 
   .action-row{display: flex;gap: 10px;margin: 14px 0 8px;}
   .action-btn{flex: 1;display: inline-flex;align-items: center;justify-content: center;gap: 7px;padding: 12px 12px;border: none;border-radius: var(--radius-sm);font-family: inherit;font-size: 13.5px;font-weight: 600;color: #fff;cursor: pointer;transition: transform .12s, box-shadow .12s;}
   .action-btn svg{ width: 15px; height: 15px; flex-shrink: 0; }
-  .action-btn.teal{background: var(--teal);box-shadow: 3px 3px 0 0 var(--teal-dark);}
-  .action-btn.sunflower{background: var(--sunflower);box-shadow: 3px 3px 0 0 var(--sunflower-dark);}
-  .action-btn:active{transform: translate(3px, 3px);box-shadow: 0 0 0 0;}
+  .action-btn.teal{background: var(--teal);box-shadow: 0 1px 2px rgba(43,36,24,.10);}
+  .action-btn.sunflower{background: var(--sunflower);box-shadow: 0 1px 2px rgba(43,36,24,.10);}
+  .action-btn:active{transform: none;box-shadow: none;filter: brightness(.94);}
 
   .stats{display: flex;margin-bottom: 16px;background: var(--card);border: 1px solid var(--line);border-radius: var(--radius);padding: 20px 6px;box-shadow:0 4px 14px -6px rgba(0,0,0,.1),0 1px 0 rgba(0,0,0,.02);transition: background .3s,border-color .3s;}
   body.dark-mode .stats{box-shadow:0 4px 14px -6px rgba(0,0,0,.5),0 1px 0 rgba(0,0,0,.2);}
@@ -665,34 +665,34 @@
   .segmented button.active{background: #fff;color: var(--ink);box-shadow: 0 1px 3px rgba(0,0,0,.08);}
   body.dark-mode .segmented button.active{background: rgba(255,255,255,.14);color: #fff;}
 
-  .reset-btn{width: 100%;display: inline-flex; align-items: center; justify-content: center;gap: 6px;padding: 11px 16px;background: rgba(184,83,71,.1);border: 1px solid transparent;border-radius: 6px;color: var(--red);font-family: inherit; font-size: 13.5px; font-weight: 600;cursor: pointer;transition: background .15s, transform .15s, box-shadow .15s;box-shadow: 3px 3px 0 0 var(--red-dark);}
+  .reset-btn{width: 100%;display: inline-flex; align-items: center; justify-content: center;gap: 6px;padding: 11px 16px;background: rgba(184,83,71,.1);border: 1px solid transparent;border-radius: 6px;color: var(--red);font-family: inherit; font-size: 13.5px; font-weight: 600;cursor: pointer;transition: background .15s, box-shadow .15s;box-shadow: 0 1px 2px rgba(43,36,24,.08);}
   .reset-btn:hover{ background: rgba(184,83,71,.18); }
-  .reset-btn:active{ transform: translate(3px,3px); box-shadow: 0 0 0 0; }
-  .reset-btn.neutral{background: rgba(92,124,147,.1);color: var(--blue);box-shadow: 3px 3px 0 0 var(--blue-dark);}
+  .reset-btn:active{ transform: none; box-shadow: none; }
+  .reset-btn.neutral{background: rgba(92,124,147,.1);color: var(--blue);box-shadow: 0 1px 2px rgba(43,36,24,.08);}
   .reset-btn.neutral:hover{background: rgba(92,124,147,.18);}
-  .reset-btn.neutral:active{transform: translate(3px,3px);box-shadow:0 0 0 0;}
+  .reset-btn.neutral:active{transform:none;box-shadow:none;}
 
   .settings-about{font-size: 14px;color: var(--ink-soft);line-height: 1.9;padding: 4px 0;}
   .settings-about .row{display: flex;justify-content: space-between;align-items: center;}
   .settings-about a{color: var(--blue);text-decoration: none;font-weight: 500;}
 
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:var(--radius-sm);cursor:pointer;font-family:inherit;font-size:15px;font-weight:600;padding:13px 18px;transition:background .15s,transform .15s,box-shadow .15s}
-  .btn-primary{background:var(--orange);color:#fff;box-shadow:3px 3px 0 0 var(--orange-dark)}
-  .btn-primary:active{background:var(--orange-dark);transform:translate(3px,3px);box-shadow:0 0 0 0}
-  .btn-blue{background:var(--blue);color:#fff;box-shadow:3px 3px 0 0 var(--blue-dark)}
-  .btn-blue:active{transform:translate(3px,3px);box-shadow:0 0 0 0}
-  .btn-ghost{background:rgba(255,255,255,.7);color:var(--ink);border:1px solid rgba(0,0,0,.06);box-shadow:3px 3px 0 0 var(--ink-soft)}
-  .btn-ghost:active{background:rgba(255,255,255,.9);transform:translate(3px,3px);box-shadow:0 0 0 0}
+  .btn-primary{background:var(--orange);color:#fff;box-shadow:0 1px 2px rgba(43,36,24,.12)}
+  .btn-primary:active{background:var(--orange-dark);transform:none;box-shadow:none}
+  .btn-blue{background:var(--blue-soft);color:var(--blue-dark);box-shadow:none;border:1px solid var(--line)}
+  .btn-blue:active{transform:none;box-shadow:none;filter:brightness(.95)}
+  .btn-ghost{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 1px 2px rgba(43,36,24,.06)}
+  .btn-ghost:active{background:var(--card-soft);transform:none;box-shadow:none}
   body.dark-mode .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.1)}
   body.dark-mode .btn-ghost:active{background:rgba(255,255,255,.14);transform:translate(3px,3px);box-shadow:0 0 0 0}
-  .btn-red{background:var(--red-soft);color:var(--red);border:1px solid transparent;box-shadow:3px 3px 0 0 var(--red-dark)}
-  .btn-red:active{background:#F0D9D5;transform:translate(3px,3px);box-shadow:0 0 0 0}
+  .btn-red{background:var(--red-soft);color:var(--red);border:1px solid transparent;box-shadow:none}
+  .btn-red:active{background:#F0D9D5;transform:none;box-shadow:none}
   .btn-red:disabled{opacity:.55;cursor:not-allowed;transform:none}
   .btn-block{width:100%}
   .btn-sm{padding:9px 14px;font-size:13px;border-radius:var(--radius-sm)}
   .btn-xs{padding:4px 8px;font-size:11px;border-radius:4px;font-weight:500}
-  .btn-feedback{background:var(--orange);color:#fff;border-radius:var(--radius-sm);padding:10px 18px;font-size:14px;box-shadow:3px 3px 0 0 var(--orange-dark)}
-  .btn-feedback:active{background:var(--orange-dark);transform:translate(3px,3px);box-shadow:0 0 0 0}
+  .btn-feedback{background:var(--orange);color:#fff;border-radius:var(--radius-sm);padding:10px 18px;font-size:14px;box-shadow:0 1px 2px rgba(43,36,24,.12)}
+  .btn-feedback:active{background:var(--orange-dark);transform:none;box-shadow:none}
   .btn:disabled{cursor:not-allowed;opacity:.92}
 
   .btn-xs,
@@ -1033,11 +1033,10 @@ body.dark-mode{
 .login-form .lf-sep > span{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;}
 
 /* 触控热区与文字对比度 */
-.btn-xs{font-size:12px;padding:5px 10px;min-height:34px;position:relative;font-weight:600;}
-.btn-xs::after{content:'';position:absolute;inset:-5px -4px;}
-.btn-blue{box-shadow:3px 3px 0 0 var(--blue-dark);}
-.btn-ghost{box-shadow:3px 3px 0 0 #D5CDBF;}
-body.dark-mode .btn-ghost{box-shadow:3px 3px 0 0 #171513;}
+.btn-xs{font-size:12.5px;padding:8px 12px;min-height:40px;position:relative;font-weight:600;}
+.btn-xs::after{content:'';position:absolute;inset:-2px;}
+.btn-ghost{box-shadow:0 1px 2px rgba(43,36,24,.06);}
+body.dark-mode .btn-ghost{box-shadow:0 1px 2px rgba(0,0,0,.3);}
 body:not(.dark-mode) .btn-red{color:#8A3A30;}
 body:not(.dark-mode) .tag.pending{color:#82631C;}
 .tag.inv{color:var(--blue);font-size:11px;padding:2px 7px;display:inline-flex;align-items:center;gap:3px;}
@@ -1047,8 +1046,7 @@ body:not(.dark-mode) .tag.pending{color:#82631C;}
 .tab{font-size:14px;padding:9px 14px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;}
 .nav-back{min-height:44px;}
 .tool-item::after{content:'';position:absolute;inset:-6px;}
-.filter-months{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
-.filter-months::-webkit-scrollbar{display:none;}
+.filter-months{flex-wrap:wrap;overflow-x:visible;padding-bottom:2px;}
 .filter-months .chip{flex:0 0 auto;}
 .field{min-height:44px;}
 .foot{font-size:12.5px;}
@@ -1057,10 +1055,11 @@ body:not(.dark-mode) .tag.pending{color:#82631C;}
 
 /* 黄底按钮用墨色字、青绿/蓝色按钮满足 AA 对比度 */
 .action-btn.teal{background:var(--teal-btn);color:#fff;}
-.action-btn.sunflower{color:#2B2A27;}
+input[type="radio"],input[type="checkbox"]{accent-color:#2E655B;}
+.action-btn.sunflower{background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:none;}
 body.dark-mode .action-btn.teal{background:#7BB3A3;color:#1C1A18;}
-body.dark-mode .btn-blue{color:#1C1A18;}
-body.dark-mode .folder-tab,
+body.dark-mode .action-btn.sunflower{background:var(--card);color:var(--ink);border-color:var(--line);}
+  body.dark-mode .folder-tab,
 body.dark-mode .modal .m-tab,
 body.dark-mode .btn-primary,
 body.dark-mode .chip.on,
@@ -1070,13 +1069,6 @@ body.dark-mode .tag.inv{color:#9CC2DA;background:#24323D;}
 /* 安全区适配 */
 #content{padding-bottom:calc(56px + env(safe-area-inset-bottom, 0px));}
 .tool-fab{bottom:calc(26px + env(safe-area-inset-bottom, 0px));}
-
-/* 测试版提示条（仅 test.html 有） */
-.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:#F6EBD3;color:#5C471C;font-size:12px;line-height:1.5;border-bottom:1px solid #E4D3AC;}
-.preview-bar a{color:#7A3B1E;text-decoration:underline;text-underline-offset:2px;cursor:pointer;white-space:nowrap;font-weight:600;}
-.preview-bar button{background:none;border:none;color:#5C471C;font-size:15px;line-height:1;padding:4px 6px;cursor:pointer;font-family:inherit;}
-body.dark-mode .preview-bar{background:#332B1F;color:#E3C98E;border-bottom-color:#4A3D2B;}
-body.dark-mode .preview-bar a,body.dark-mode .preview-bar button{color:#E8B452;}
 
 /* 首屏骨架屏 */
 .sk-status{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 22px;font-size:13.5px;color:var(--ink-soft);font-family:'Claude Serif CJK',var(--font-sans);}
@@ -1091,8 +1083,9 @@ body.dark-mode .preview-bar a,body.dark-mode .preview-bar button{color:#E8B452;}
 .sk-line:last-child{margin-bottom:0;}
 body.dark-mode .sk-line{background:#3D3934;}
 
-/* 同步状态徽标 */
+/* 同步状态徽标（仅缓存/异常时显示） */
 .sync-line{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--ink-soft);margin:-8px 0 12px;}
+.sync-line:empty{display:none;}
 .sync-dot{width:7px;height:7px;border-radius:50%;background:#3D6F5F;display:inline-block;flex:none;}
 .sync-dot.cache{background:#C88A2B;}
 body.dark-mode .sync-dot.cache{background:#D9AD5A;}
@@ -1101,7 +1094,7 @@ body.dark-mode .sync-dot.cache{background:#D9AD5A;}
 
 /* 首页主次按钮层级 */
 .lf-btn.lf-primary{background:var(--lf-btn-bg);}
-.lf-btn.lf-primary{border-color:#2F1D12;box-shadow:4px 4px #2F1D12;font-size:15px;height:46px;font-weight:700;}
+.lf-btn.lf-primary{border-color:#2F1D12;box-shadow:0 1px 3px rgba(43,36,24,.12);font-size:15px;height:46px;font-weight:700;}
 .lf-btn.lf-primary:hover{background:#2F1D12;color:#FBF6EF;}
 .lf-btn.lf-primary::before{display:none;}
 .lf-btn.lf-primary:hover{color:#FBF6EF;background:#2F1D12;}
@@ -1186,7 +1179,7 @@ body.dark-mode .btn-teal-line{color:#7BB3A3;border-color:#7BB3A3;}
 .share-copy-preview{background:rgba(255,255,255,.65);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:13px;line-height:1.75;white-space:pre-wrap;color:var(--ink);max-height:150px;overflow:auto;margin-bottom:12px;font-variant-numeric:tabular-nums;}
 body.dark-mode .share-copy-preview{background:rgba(255,255,255,.06);}
 .share-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px;}
-.share-btn{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:12px 10px;text-align:left;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;gap:4px;min-height:76px;justify-content:center;}
+.share-btn{border:1.5px solid var(--line);background:var(--card);border-radius:9px;padding:12px 10px;text-align:center;cursor:pointer;font-family:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:4px;min-height:56px;justify-content:center;}
 .share-btn:active{transform:translateY(1px);background:var(--card-soft);}
 .share-btn .t{font-size:14px;font-weight:700;display:flex;align-items:center;gap:6px;}
 .share-btn .d{font-size:12px;color:var(--ink-soft);line-height:1.4;}
@@ -1203,11 +1196,9 @@ body.dark-mode .poster-preview{background:rgba(255,255,255,.05);}
 .inv-fs-close{width:44px;height:44px;font-size:26px;display:flex;align-items:center;justify-content:center;padding:0;border-radius:50%;background:rgba(0,0,0,.55);}
 .inv-fs-bar{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:rgba(20,18,16,.82);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 10px;z-index:5;}
 .inv-fs-bar button{background:rgba(255,255,255,.14);color:#fff;border:none;border-radius:999px;padding:8px 13px;font-size:13px;font-family:inherit;cursor:pointer;min-height:38px;}
-.inv-fs-bar .inv-fs-hint{color:rgba(255,255,255,.78);font-size:12px;padding:0 4px;white-space:nowrap;}
 .inv-fullscreen{flex-direction:column;justify-content:center;touch-action:pan-y;padding:68px 16px 92px;}
 .inv-fullscreen img{max-height:calc(100vh - 175px);transition:transform .12s ease-out;user-select:none;-webkit-user-drag:none;}
 @media (max-width:380px){
-  .inv-fs-bar .inv-fs-hint{display:none;}
   .export-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
 }
 @media (prefers-reduced-motion: reduce){
@@ -1239,6 +1230,41 @@ body.dark-mode{--sticky-label:#E8C16B;}
   .stat .v{font-size:14.5px;}
 }
 
+/* 首页：标准卡片与按钮，去掉引号图标和手写装饰块 */
+.home-wrap .login-form{--lf-bg:var(--card);--lf-line:var(--line);--lf-btn-bg:var(--card);--lf-btn-fg:var(--ink);background:var(--card);border:1px solid var(--line);box-shadow:none;border-radius:12px;padding:16px;gap:10px;align-items:stretch;}
+body.dark-mode .login-form{--lf-bg:var(--card);--lf-line:var(--line);}
+.home-wrap .login-form > p{color:var(--ink);text-shadow:none;padding-left:0;font-size:17px;letter-spacing:0;}
+.home-wrap .login-form > p > span{color:var(--ink-soft);text-shadow:none;}
+.home-wrap .login-form .lf-btn{border:1px solid var(--line);box-shadow:none;color:var(--ink);background:var(--card);}
+.home-wrap .login-form .lf-btn::before{display:none;}
+.home-wrap .login-form .lf-btn:hover{background:var(--orange-soft);color:var(--ink);}
+.home-wrap .lf-btn.lf-primary{background:#3D6F5F;border-color:#3D6F5F;color:#fff;height:46px;font-size:15px;font-weight:700;}
+.home-wrap .lf-btn.lf-primary:hover{background:#2F5A4D;color:#fff;border-color:#2F5A4D;}
+body.dark-mode .home-wrap .lf-btn.lf-primary{background:#7BB3A3;border-color:#7BB3A3;color:#1C1A18;}
+body.dark-mode .home-wrap .lf-btn.lf-primary:hover{background:#8FC2B2;border-color:#8FC2B2;color:#1C1A18;}
+.home-wrap .lf-btn.lf-secondary{height:44px;}
+.home-wrap .lf-btn.lf-secondary:hover{background:var(--orange-soft);color:var(--ink);}
+.home-wrap .home-title{margin-bottom:14px;}
+
+/* ==================== 顶部更多菜单 ==================== */
+.nav-title{max-width:calc(100% - 224px);}
+.nav-right{gap:6px;padding-right:6px;}
+.nav-right .theme-switch{padding:5px 0;}
+.nav-more{position:relative;display:flex;align-items:center}
+.nav-more-btn{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:none;background:none;color:var(--ink);border-radius:10px;cursor:pointer;padding:0;font-family:inherit}
+.nav-more-btn:hover{background:var(--orange-soft)}
+.nav-more-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.nav-more-btn .ic{width:22px;height:22px;vertical-align:middle}
+.nav-more-btn.has-dot::after{content:"";position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#C94F43;box-shadow:0 0 0 2px var(--bg)}
+.nav-more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:168px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;display:none;z-index:60}
+.nav-more-menu.open{display:block}
+.nav-more-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:none;background:none;color:var(--ink);font-family:inherit;font-size:14.5px;border-radius:8px;cursor:pointer;text-align:left;white-space:nowrap}
+.nav-more-item:hover{background:var(--orange-soft)}
+.nav-more-item:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.nav-more-item .ic{width:18px;height:18px;flex-shrink:0;color:var(--ink-soft)}
+.nav-more-item .red-dot{position:static;margin-left:auto;box-shadow:none}
+#toolFab{display:none!important}
+
 </style>
 </head>
 <body class="booting">
@@ -1253,11 +1279,6 @@ body.dark-mode{--sticky-label:#E8C16B;}
 })();
 </script>
 <div class="app">
-  <div class="preview-bar" id="previewBar">
-    <span>预览版 test.html · 与正式站共用数据库，测试写入请谨慎</span>
-    <span style="display:inline-flex;align-items:center;gap:8px;flex:none"><a href="./index.html">正式站</a><button type="button" aria-label="关闭提示" onclick="document.getElementById('previewBar').style.display='none';try{sessionStorage.setItem('uxPreviewBarClosed','1')}catch(e){}">×</button></span>
-  </div>
-  <script>(function(){try{if(sessionStorage.getItem('uxPreviewBarClosed')==='1'){var b=document.getElementById('previewBar');if(b)b.style.display='none';}}catch(e){}})();</script>
   <nav class="navbar">
 		<div class="nav-slot left">
 		  <button class="nav-back hidden" id="navBack" onclick="handleNavLeft()">
@@ -1282,30 +1303,6 @@ body.dark-mode{--sticky-label:#E8C16B;}
   </svg>
 </button>
 
-<div class="tool-fab hidden" id="toolFab">
-  <button class="tool-item i1" onclick="openInboxFromFab()" aria-label="信箱">
-	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-	  <path d="M3 7l9 6 9-6"/>
-	  <rect x="3" y="5" width="18" height="14" rx="2"/>
-	</svg>
-	<span class="red-dot hidden" id="inboxDot"></span>
-  </button>
-  <button class="tool-item i2" onclick="openSettings()" aria-label="设置">
-	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-	  <circle cx="12" cy="12" r="3"/>
-	  <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
-	</svg>
-  </button>
-  <button class="tool-main" onclick="toggleToolFab()" aria-label="工具菜单">
-	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-	  <line class="bar bar-1" x1="4" y1="12" x2="20" y2="12"/>
-	  <line class="bar bar-2" x1="4" y1="12" x2="20" y2="12"/>
-	  <line class="bar bar-3" x1="4" y1="12" x2="20" y2="12"/>
-	</svg>
-	<span class="red-dot hidden" id="toolMainDot"></span>
-  </button>
-</div>
-
 <div class="mask" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal" id="modalBody"></div>
 </div>
@@ -1320,7 +1317,6 @@ body.dark-mode{--sticky-label:#E8C16B;}
     <button type="button" data-inv-zoom="out" onclick="event.stopPropagation();uxInvZoomAction('out')" aria-label="缩小">缩小</button>
     <button type="button" data-inv-zoom="reset" id="invZoomPct" onclick="event.stopPropagation();uxInvZoomAction('reset')" style="min-width:62px;">100%</button>
     <button type="button" data-inv-zoom="in" onclick="event.stopPropagation();uxInvZoomAction('in')" aria-label="放大">放大</button>
-    <span class="inv-fs-hint">双击图片也可缩放</span>
   </div>
 </div>
 
@@ -3704,6 +3700,7 @@ const ICONS = {
  "person": "<path fill=\"currentColor\" d=\"M17.755 14a2.25 2.25 0 0 1 2.248 2.25v.575c0 .894-.32 1.759-.9 2.438c-1.57 1.833-3.957 2.738-7.103 2.738s-5.532-.905-7.098-2.74a3.75 3.75 0 0 1-.898-2.434v-.578A2.25 2.25 0 0 1 6.253 14zm0 1.5H6.252a.75.75 0 0 0-.75.75v.577c0 .535.192 1.053.54 1.46c1.253 1.469 3.22 2.214 5.957 2.214c2.739 0 4.706-.745 5.963-2.213a2.25 2.25 0 0 0 .54-1.463v-.576a.75.75 0 0 0-.748-.749M12 2.005a5 5 0 1 1 0 10a5 5 0 0 1 0-10m0 1.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7\"/>",
  "attach": "<path fill=\"currentColor\" d=\"M11.772 3.744a6 6 0 0 1 8.66 8.302l-.189.197l-8.8 8.798l-.036.03a3.723 3.723 0 0 1-5.49-4.973a1 1 0 0 1 .085-.13l.054-.06l.087-.088l.141-.148l.003.003l7.436-7.454a.75.75 0 0 1 .976-.074l.084.073a.75.75 0 0 1 .074.976l-.072.084l-7.595 7.613A2.23 2.23 0 0 0 10.364 20l8.833-8.83a4.502 4.502 0 0 0-6.198-6.524l-.168.16l-.012.014l-9.537 9.536a.75.75 0 0 1-1.133-.977l.073-.084z\"/>",
  "mail-inbox": "<path fill=\"currentColor\" d=\"M6.25 3h11.5a3.25 3.25 0 0 1 3.245 3.066L21 6.25v11.5a3.25 3.25 0 0 1-3.066 3.245L17.75 21H6.25a3.25 3.25 0 0 1-3.245-3.066L3 17.75V6.25a3.25 3.25 0 0 1 3.066-3.245zh11.5zM4.5 14.5v3.25a1.75 1.75 0 0 0 1.606 1.744l.144.006h11.5a1.75 1.75 0 0 0 1.744-1.607l.006-.143V14.5h-3.825a3.75 3.75 0 0 1-3.475 2.995l-.2.005a3.75 3.75 0 0 1-3.632-2.812l-.043-.188zv3.25zm13.25-10H6.25a1.75 1.75 0 0 0-1.744 1.606L4.5 6.25V13H9a.75.75 0 0 1 .743.648l.007.102a2.25 2.25 0 0 0 4.495.154l.005-.154a.75.75 0 0 1 .648-.743L15 13h4.5V6.25a1.75 1.75 0 0 0-1.607-1.744z\"/>",
+ "more-horizontal": "<path fill=\"currentColor\" d=\"M6.25 12a1.75 1.75 0 1 1-3.5 0a1.75 1.75 0 0 1 3.5 0m7.5 0a1.75 1.75 0 1 1-3.5 0a1.75 1.75 0 0 1 3.5 0m7.5 0a1.75 1.75 0 1 1-3.5 0a1.75 1.75 0 0 1 3.5 0\"/>",
  "mail": "<path fill=\"currentColor\" d=\"M5.25 4h13.5a3.25 3.25 0 0 1 3.245 3.066L22 7.25v9.5a3.25 3.25 0 0 1-3.066 3.245L18.75 20H5.25a3.25 3.25 0 0 1-3.245-3.066L2 16.75v-9.5a3.25 3.25 0 0 1 3.066-3.245zh13.5zM20.5 9.373l-8.15 4.29a.75.75 0 0 1-.603.043l-.096-.042L3.5 9.374v7.376a1.75 1.75 0 0 0 1.606 1.744l.144.006h13.5a1.75 1.75 0 0 0 1.744-1.607l.006-.143zM18.75 5.5H5.25a1.75 1.75 0 0 0-1.744 1.606L3.5 7.25v.429l8.5 4.474l8.5-4.475V7.25a1.75 1.75 0 0 0-1.607-1.744z\"/>",
  "delete": "<path fill=\"currentColor\" d=\"M10 5h4a2 2 0 1 0-4 0M8.5 5a3.5 3.5 0 1 1 7 0h5.75a.75.75 0 0 1 0 1.5h-1.32l-1.17 12.111A3.75 3.75 0 0 1 15.026 22H8.974a3.75 3.75 0 0 1-3.733-3.389L4.07 6.5H2.75a.75.75 0 0 1 0-1.5zm2 4.75a.75.75 0 0 0-1.5 0v7.5a.75.75 0 0 0 1.5 0zM14.25 9a.75.75 0 0 1 .75.75v7.5a.75.75 0 0 1-1.5 0v-7.5a.75.75 0 0 1 .75-.75m-7.516 9.467a2.25 2.25 0 0 0 2.24 2.033h6.052a2.25 2.25 0 0 0 2.24-2.033L18.424 6.5H5.576z\"/>",
  "arrow-up-right": "<path fill=\"currentColor\" d=\"M10.75 3a.75.75 0 0 0 0 1.5h7.67L3.22 19.7a.764.764 0 1 0 1.081 1.081l15.2-15.2v7.669a.75.75 0 0 0 1.5 0v-9.5a.75.75 0 0 0-.75-.75z\"/>",
@@ -4230,6 +4227,8 @@ function updateRedDots() {
 	if (show) { el.textContent = text; el.classList.remove('hidden'); }
 	else { el.classList.add('hidden'); }
   });
+  const moreBtn = document.getElementById('navMoreBtn');
+  if (moreBtn) moreBtn.classList.toggle('has-dot', show && !!state.user);
 }
 
 function markInboxSeen() {
@@ -4927,7 +4926,6 @@ function vwMain() {
   }
 
   return `
-  <div class="mt">欢迎来到 <span class="cls">${esc(DB.settings.class_name)}</span> 班费公示平台</div>
   ${noticeCard()}
   ${func}
   ${semSelect()}
@@ -5303,22 +5301,22 @@ function vwInbox() {
   if (!state.user) return emptyBox('lock-closed', '请先登录');
   let activeTab = state.inboxTab || 'applications';
   if (isAdmin()) {
+	activeTab = activeTab === 'feedbacks' ? 'feedbacks' : 'applications';
 	const tabs = [
 	  { id: 'applications', label: `${icon('clipboard-task-list')} 申请审批 (${DB.applications.filter(a => a.status === 'pending').length})` },
 	  { id: 'feedbacks', label: `${icon('chat')} 反馈管理 (${DB.feedbacks.filter(f => f.status === 'pending').length})` }
 	];
 	let content = activeTab === 'applications' ? renderApplications() : renderAdminFeedbacks();
-	return `<div class="mt" style="font-size:16px">${icon('mail-inbox')} 审批中心</div>
-	  <div class="tab-bar">${tabs.map(t => `<span class="tab ${t.id === activeTab ? 'active' : ''}" onclick="switchInboxTab('${t.id}')">${t.label}</span>`).join('')}</div>
+	return `<div class="tab-bar">${tabs.map(t => `<span class="tab ${t.id === activeTab ? 'active' : ''}" onclick="switchInboxTab('${t.id}')">${t.label}</span>`).join('')}</div>
 	  ${content}`;
   } else {
+	activeTab = activeTab === 'myfeedbacks' ? 'myfeedbacks' : 'applications';
 	const tabs = [
 	  { id: 'applications', label: `${icon('clipboard-task-list')} 我的申请 (${DB.applications.filter(a => a.applicant_student_id === state.user.studentId && a.status === 'pending').length})` },
 	  { id: 'myfeedbacks', label: `${icon('chat')} 我的反馈 (${DB.feedbacks.filter(f => f.submitter_id === state.user.studentId && f.status === 'pending').length})` }
 	];
 	let content = activeTab === 'applications' ? renderMyApplications() : renderMyFeedbacks();
-	return `<div class="mt" style="font-size:16px">${icon('mail-inbox')} 我的信箱</div>
-	  <div class="tab-bar">${tabs.map(t => `<span class="tab ${t.id === activeTab ? 'active' : ''}" onclick="switchInboxTab('${t.id}')">${t.label}</span>`).join('')}</div>
+	return `<div class="tab-bar">${tabs.map(t => `<span class="tab ${t.id === activeTab ? 'active' : ''}" onclick="switchInboxTab('${t.id}')">${t.label}</span>`).join('')}</div>
 	  ${content}`;
   }
 }
@@ -5435,9 +5433,8 @@ async function markFeedbackRead(id) {
 
 function openFeedbackReply(id) {
   openModal('公开回复', `
-	<div class="form-line"><label>回复内容（访客端可见）</label>
-	  <textarea class="field" id="fb_reply" rows="3" placeholder="请输入回复内容" maxlength="200"></textarea>
-	  <div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">不超过200字</div>
+	<div class="form-line"><label>回复内容</label>
+	  <textarea class="field" id="fb_reply" rows="3" placeholder="填写回复" maxlength="200"></textarea>
 	</div>
 	<div style="display:flex;gap:10px"><button class="btn btn-ghost btn-block" onclick="closeModal()">取消</button>
 	<button class="btn btn-primary btn-block" onclick="submitFeedbackReply('${id}')">确认公开回复</button></div>
@@ -5540,7 +5537,7 @@ function vwAdmin() {
   const recCnt = DB.records.filter(r => !r.pending_delete).length;
   const accCnt = DB.accounts.length;
   const pend = DB.applications.filter(a => a.status === 'pending').length;
-  const item = (ico, t, d, fn) => `<div class="menu-item" onclick="${fn}"><div class="mi-ico">${ico}</div><div><div class="mi-t">${t}</div><div class="mi-d">${d}</div></div><div class="arrow">›</div></div>`;
+  const item = (ico, t, d, fn) => `<div class="menu-item" onclick="${fn}"><div class="mi-ico">${ico}</div><div><div class="mi-t">${t}</div>${d ? `<div class="mi-d">${d}</div>` : ''}</div><div class="arrow">›</div></div>`;
   const I = {
 	sem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg>',
 	acc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 11l2 2 4-4"/></svg>',
@@ -5549,12 +5546,11 @@ function vwAdmin() {
 	data: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>'
   };
   return `
-  <div class="mt" style="font-size:16px">${icon('settings')} 管理后台</div>
-  <div class="menu" style="margin-top:14px">
-  ${item(I.sem, '学期管理', '添加/切换/删除学期', "go('semester')")}
+  <div class="menu" style="margin-top:4px">
+  ${item(I.sem, '学期管理', '', "go('semester')")}
   ${item(I.acc, '账号管理', accCnt + ' 个账号', "go('account')")}
-  ${item(I.note, '公告与班级名', '编辑通知', "go('notice')")}
-  ${item(I.log, '日志查看', '访问与操作日志', "go('log')")}
+  ${item(I.note, '公告与班级名', '', "go('notice')")}
+  ${item(I.log, '日志', '', "go('log')")}
   ${item(I.data, '数据管理', recCnt + ' 条记录', "openDataMgr()")}
   ${pend ? item(I.note, '删除申请审批', pend + ' 条待处理', "go('inbox')") : ''}
   </div>`;
@@ -5562,10 +5558,9 @@ function vwAdmin() {
 
 function openDataMgr() {
   openModal('数据管理', `
-  <p style="font-size:13px;color:var(--ink-soft)">清空后所有流水记录将被删除，操作不可撤销。学期、账号、设置将保留。</p>
+  <p style="font-size:13px;color:var(--ink-soft)">清空全部流水，不可撤销。学期、账号与设置会保留。</p>
   <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">
 	<button class="btn btn-red btn-block" onclick="clearRecords()">清空全部流水记录</button>
-	<button class="btn btn-ghost btn-block" onclick="closeModal()">关闭</button>
   </div>`);
 }
 async function clearRecords() {
@@ -5582,7 +5577,7 @@ async function clearRecords() {
   });
 }
 
-function vwSemester() { if (!isAdmin()) return emptyBox('lock-closed', '暂无权限查看此页面'); return `<div class="mt" style="font-size:16px">${icon('calendar')} 学期管理</div><div class="card" style="margin-top:14px">${DB.semesters.map(s => `<div class="kv"><div class="k"><div class="n">${esc(s.name)} ${s.is_current ? '<span class="tag inv">当前</span>' : ''}</div><div class="s">起始余额 ¥${fmtMoney(s.start_balance)} · ${recordsOf(s.id).length} 条记录</div></div><button class="btn btn-ghost btn-xs" onclick="editSem('${s.id}')">编辑</button><button class="btn btn-ghost btn-xs" onclick="setCurSem('${s.id}')">设为当前</button><button class="btn btn-red btn-xs" onclick="delSem('${s.id}')">删除</button></div>`).join('')}<button class="btn btn-primary btn-block" style="margin-top:12px" onclick="addSem()">+ 新增学期</button></div>`; }
+function vwSemester() { if (!isAdmin()) return emptyBox('lock-closed', '暂无权限查看此页面'); return `<div class="card" style="margin-top:4px">${DB.semesters.map(s => `<div class="kv"><div class="k"><div class="n">${esc(s.name)} ${s.is_current ? '<span class="tag inv">当前</span>' : ''}</div><div class="s">起始余额 ¥${fmtMoney(s.start_balance)} · ${recordsOf(s.id).length} 条记录</div></div><button class="btn btn-ghost btn-xs" onclick="editSem('${s.id}')">编辑</button><button class="btn btn-ghost btn-xs" onclick="setCurSem('${s.id}')">设为当前</button><button class="btn btn-red btn-xs" onclick="delSem('${s.id}')">删除</button></div>`).join('')}<button class="btn btn-primary btn-block" style="margin-top:12px" onclick="addSem()">+ 新增学期</button></div>`; }
 function addSem() {
   if (!isAdmin()) return;
   let defaultBal = '';
@@ -5710,7 +5705,7 @@ async function delAcc(sid) {
   });
 }
 
-function vwNotice() { if (!isAdmin()) return emptyBox('lock-closed', '暂无权限查看此页面'); return `<div class="mt" style="font-size:16px">${icon('megaphone')} 公告与班级名</div><div class="card" style="margin-top:14px"><div class="form-line"><label>班级名称</label><input class="field" id="cn" maxlength="30" value="${esc(DB.settings.class_name)}"></div><div class="form-line"><label>通知内容</label><textarea class="field" id="nt" rows="4" maxlength="300">${esc(DB.settings.notice || '')}</textarea></div><button class="btn btn-primary btn-block" onclick="saveNotice()">保存</button></div>`; }
+function vwNotice() { if (!isAdmin()) return emptyBox('lock-closed', '暂无权限查看此页面'); return `<div class="card" style="margin-top:4px"><div class="form-line"><label>班级名称</label><input class="field" id="cn" maxlength="30" value="${esc(DB.settings.class_name)}"></div><div class="form-line"><label>通知内容</label><textarea class="field" id="nt" rows="4" maxlength="300">${esc(DB.settings.notice || '')}</textarea></div><button class="btn btn-primary btn-block" onclick="saveNotice()">保存</button></div>`; }
 async function saveNotice() {
   const className = document.getElementById('cn').value.trim();
   const notice = document.getElementById('nt').value.trim();
@@ -5744,7 +5739,6 @@ function vwLog() {
   `).join('');
 
   return `
-	<div class="mt" style="font-size:16px">${icon('document-bullet-list')} 全部日志</div>
 	<div style="text-align:center;font-size:12px;color:var(--ink-soft);margin:-4px 0 12px;">显示最近 ${allLogs.length} 条</div>
 	<div style="display:flex;gap:8px;margin-bottom:12px;">
 	  <button class="btn btn-ghost btn-sm" style="flex:1;" onclick="deleteOldLogs()">${icon('delete')} 清除 30 天前</button>
@@ -5870,6 +5864,28 @@ function closeToolFab(){
   const fab = document.getElementById('toolFab');
   if (fab) fab.classList.remove('open');
 }
+function toggleNavMore(e){
+  if (e) e.stopPropagation();
+  const menu = document.getElementById('navMoreMenu');
+  const btn = document.getElementById('navMoreBtn');
+  if (!menu) return;
+  const open = !menu.classList.contains('open');
+  menu.classList.toggle('open', open);
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function closeNavMore(){
+  const menu = document.getElementById('navMoreMenu');
+  const btn = document.getElementById('navMoreBtn');
+  if (menu) menu.classList.remove('open');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+document.addEventListener('click', e => {
+  const more = document.getElementById('navMore');
+  if (more && !more.contains(e.target)) closeNavMore();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeNavMore();
+});
 function openInboxFromFab(){
   closeToolFab();
   if (!state.user) { openLogin(); return; }
@@ -5917,14 +5933,10 @@ function renderCore() {
   if (fab) fab.classList.toggle('hidden', isHome);
   if (isHome) closeToolFab();
 
-  let title = '班费公示平台';
-  if (state.view === 'home') title = '班费公示平台';
+  let title = '班费公示';
+  if (state.view === 'home') title = '班费公示';
   else if (state.view === 'main') {
-	if (isVisitor()) title = '访客主页';
-	else if (isAdmin()) title = '总管理员主页';
-	else if (isKeeper()) title = '生活委员主页';
-	else if (isLoggedIn()) title = '班级成员主页';
-	else title = '访客主页';
+	title = '班费公示';
   } else if (state.view === 'records') title = '全部流水';
   else if (state.view === 'edit') title = state.editingId ? '修改记录' : '新增记录';
   else if (state.view === 'admin') title = '管理后台';
@@ -5985,6 +5997,13 @@ function renderCore() {
 		</g>
 	  </svg>
 	</label>
+	<div class="nav-more" id="navMore">
+	  <button class="nav-more-btn" type="button" id="navMoreBtn" aria-label="更多功能" aria-haspopup="menu" aria-expanded="false" onclick="toggleNavMore(event)">${icon('more-horizontal')}</button>
+	  <div class="nav-more-menu" id="navMoreMenu" role="menu" aria-label="更多功能">
+		${state.user ? `<button class="nav-more-item" type="button" role="menuitem" onclick="closeNavMore();openInboxFromFab()">${icon(isAdmin() ? 'clipboard-task-list' : 'mail')}<span>${isAdmin() ? '审批中心' : '我的信箱'}</span><span class="red-dot hidden" id="inboxDot"></span></button>` : ''}
+		<button class="nav-more-item" type="button" role="menuitem" onclick="closeNavMore();openSettings()">${icon('settings')}<span>设置</span></button>
+	  </div>
+	</div>
   `;
   document.getElementById('navRight').innerHTML = right;
 
@@ -6104,8 +6123,36 @@ document.addEventListener('keydown', e => {
 	  return;
 	}
 	closeModal();
+	return;
+  }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.chip,.tab,.folder-tab,.menu-item,.export-opt,.seg-opt')) {
+	if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'A' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'LABEL') {
+	  e.preventDefault();
+	  e.target.click();
+	}
   }
 });
+// 键盘可访问性：为非按钮的可点击元素自动补 role/tabindex
+(function () {
+  const SEL = '.chip,.tab,.folder-tab,.menu-item,.export-opt,.seg-opt';
+  function mark(el) {
+	if (el.tagName !== 'BUTTON' && el.tagName !== 'A' && el.tagName !== 'INPUT' && el.tagName !== 'LABEL' && !el.hasAttribute('tabindex')) {
+	  el.setAttribute('role', 'button');
+	  el.setAttribute('tabindex', '0');
+	}
+  }
+  function enhanceNode(el) {
+	if (!el || el.nodeType !== 1) return;
+	if (el.matches && el.matches(SEL)) mark(el);
+	if (el.querySelectorAll) el.querySelectorAll(SEL).forEach(mark);
+  }
+  /* renderCore 会整体替换 #content 节点，因此监听 body 的子树变化 */
+  if ('MutationObserver' in window) {
+	new MutationObserver(muts => muts.forEach(m => m.addedNodes.forEach(enhanceNode)))
+	  .observe(document.body, { childList: true, subtree: true });
+  }
+  enhanceNode(document.body);
+})();
 
 let _lastLoad = 0;
 async function silentRefresh() {
@@ -6308,7 +6355,7 @@ function uxSyncBadgeHTML() {
     return `<span class="sync-dot cache"></span><span>显示缓存（${uxClock(state._cacheTime).slice(0, 5)}）· 正在同步云端…</span>`;
   }
   if (state._syncing) {
-    return `<span class="sync-dot cache"></span><span>正在后台同步最新数据…</span>`;
+    return `<span class="sync-dot cache"></span><span>正在同步最新数据…</span>`;
   }
   if (state._cacheTime) {
     return `<span class="sync-dot cache"></span><span>当前为缓存数据 · ${uxClock(state._cacheTime).slice(0, 5)} 更新</span><button type="button" class="sync-refresh" onclick="manualRefresh()">刷新</button>`;
@@ -6316,7 +6363,7 @@ function uxSyncBadgeHTML() {
   if (state._cacheFailed) {
     return `<span class="sync-dot cache"></span><span>云端连接较慢 · 上次数据 ${uxClock(_lastLoad).slice(0, 5)}</span><button type="button" class="sync-refresh" onclick="manualRefresh()">重试</button>`;
   }
-  return `<span class="sync-dot"></span><span>最近同步 ${uxClock(_lastLoad)}</span><button type="button" class="sync-refresh" onclick="manualRefresh()">刷新</button>`;
+  return '';
 }
 function updateSyncBadge() {
   const el = document.getElementById('syncBadge');
@@ -6473,7 +6520,7 @@ function uxRenderLoadError(lastErr) {
     <div class="err-text">
       <div class="title">${icon('warning')} 连接云端失败</div>
       <div class="detail">${esc(lastErr ? lastErr.message : '未知错误')}</div>
-      <div class="hint">可能是云端数据库刚从休眠中唤醒。<br>稍等几秒再试一次通常就能成功。</div>
+      <div class="hint">请检查网络后重试</div>
       <div class="err-btns">
         <button class="primary" onclick="retryLoad()">立即重试</button>
         <button class="ghost" onclick="location.reload()">刷新页面</button>
@@ -6670,30 +6717,21 @@ function vwHome() {
   <div class="home-wrap">
     <div class="logo"><img src="logo.gif" alt="班级Logo" onerror="this.style.display='none'"></div>
     <div class="home-title">${esc(DB.settings.class_name)} 班费公示平台</div>
-    <div class="home-desc">账目公开 · 凭证可查 · 无需安装</div>
     <div class="login-form">
-      <p>
-        <svg class="quote-icon" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M9.6 4C5.4 6.1 3 9.6 3 14.2c0 3.2 2.1 5.8 5.1 5.8 2.6 0 4.5-2 4.5-4.5 0-2.4-1.8-4.3-4.2-4.3-.4 0-.9.1-1 .1.3-2.4 2.4-5.1 4.6-6.3L9.6 4zm10.4 0c-4.2 2.1-6.6 5.6-6.6 10.2 0 3.2 2.1 5.8 5.1 5.8 2.6 0 4.5-2 4.5-4.5 0-2.4-1.8-4.3-4.2-4.3-.4 0-.9.1-1 .1.3-2.4 2.4-5.1 4.6-6.3L20 4z"/>
-        </svg>
-        ${isLoggedInUser ? `你好，${esc(state.user.name)}` : '欢迎查账'}<span>${isLoggedInUser ? '你已登录，可直接进入管理视角' : '账本对全班公开，免登录直接看'}</span>
-      </p>
-      ${isLoggedInUser ? `
-        <button class="lf-btn lf-primary" type="button" onclick="go('main', false)">进入我的主页</button>
+      ${isLoggedInUser ? `<p>你好，${esc(state.user.name)}<span>${esc(state.user.role)}</span></p>
+        <button class="lf-btn lf-primary" type="button" onclick="go('main', false)">进入主页</button>
         <button class="lf-btn lf-secondary" type="button" onclick="logout()">退出登录</button>
       ` : `
-        <button class="lf-btn lf-primary" type="button" onclick="enterBrowse()">查看班费账本（免登录）</button>
-        <button class="lf-btn lf-secondary" type="button" onclick="openLogin()">成员登录（学号登录）</button>
+        <button class="lf-btn lf-primary" type="button" onclick="enterBrowse()">查看班费账本</button>
+        <button class="lf-btn lf-secondary" type="button" onclick="openLogin()">成员登录</button>
       `}
     </div>
     <div class="home-sub-actions">
       <button type="button" onclick="openShareDialog()">${icon('arrow-up-right')}分享公示</button>
       <button type="button" onclick="openLicenses()">开源致谢</button>
     </div>
-    <div class="home-privacy">仅公示班级公共收支，不含学生个人缴费明细等隐私信息。<br>生活委员、总管理员登录后可记账、审批与回复反馈。</div>
   </div>
   <div class="foot">
-    <div>如发现 bug 或安全问题欢迎指出，不胜感激</div>
     <div class="foot-meta">
       <span>© 2026 Starryeeeeee</span>
       <span>${APP_VERSION}</span>
@@ -6705,11 +6743,10 @@ function vwHome() {
 
 function openLogin() {
   openModal('成员登录', `
-    <p class="login-sub">学号即账号。普通同学、生活委员、总管理员都从这里登录；角色权限由系统自动识别。</p>
     <div class="form-line"><label for="lgId">学号</label><input class="field" id="lgId" inputmode="numeric" placeholder="如 20" onkeydown="if(event.key==='Enter')document.getElementById('lgPw').focus()" autocomplete="username"></div>
     <div class="form-line"><label for="lgPw">密码</label><input class="field" id="lgPw" type="password" placeholder="请输入密码" onkeydown="if(event.key==='Enter')doLogin()" autocomplete="current-password"></div>
     <button class="btn btn-primary btn-block" id="loginBtn" onclick="doLogin()">登录</button>
-    <div class="info-note"><b>忘记密码？</b><br>本平台账号邮箱为虚拟地址（<code>学号@banfei.local</code>），收不到找回邮件。请联系<b>总管理员</b>在 Supabase 后台重置密码（方法见：管理后台 → 账号管理 → 重置密码方法）。<br>登录成功后可在左下角工具菜单「设置 → 修改密码」自行改密。</div>
+    <div class="info-note">忘记密码？请联系总管理员重置。</div>
   `, 'm-admin');
   setTimeout(() => { const el = document.getElementById('lgId'); if (el) el.focus(); }, 180);
 }
@@ -6725,7 +6762,7 @@ function todoCardHTML() {
     if (!pendApps && !pendFbs && !monthCnt) return '';
     return `
     <div class="todo-card">
-      <div class="todo-head"><span>待我处理</span><span>${pendApps + pendFbs ? '点击直达处理' : '当前无待办积压'}</span></div>
+      <div class="todo-head"><span>待我处理</span></div>
       <div class="todo-grid">
         <button type="button" class="todo-item ${pendApps ? 'alert' : 'ok'}" onclick="goInboxTab('applications')"><span class="n">${pendApps}</span><span class="t">待审申请</span></button>
         <button type="button" class="todo-item ${pendFbs ? 'alert' : 'ok'}" onclick="goInboxTab('feedbacks')"><span class="n">${pendFbs}</span><span class="t">待处理反馈</span></button>
@@ -6737,7 +6774,7 @@ function todoCardHTML() {
     const myPend = DB.applications.filter(a => a.applicant_student_id === state.user.studentId && a.status === 'pending').length;
     return `
     <div class="todo-card">
-      <div class="todo-head"><span>快捷处理</span><span>本月共 ${monthCnt} 笔流水</span></div>
+      <div class="todo-head"><span>快捷入口</span></div>
       <div class="todo-grid">
         <button type="button" class="todo-item ${myPend ? 'alert' : ''}" onclick="goInboxTab('applications')"><span class="n">${myPend}</span><span class="t">我的待审申请</span></button>
         <button type="button" class="todo-item" onclick="goMonthRecords('${curMonth}')"><span class="n">${monthCnt}</span><span class="t">本月流水</span></button>
@@ -6763,7 +6800,7 @@ function statsHTML(semId) {
     <div class="stat income"><div class="k">本学期总收入</div><div class="v" data-v="${s.income}">¥${fmtMoney(s.income)}</div></div>
     <div class="stat expense"><div class="k">本学期总支出</div><div class="v" data-v="${s.expense}">¥${fmtMoney(s.expense)}</div></div>
   </div>
-  <div class="calc-note">余额 = 期初 <b>¥${fmtMoney(startBal)}</b> + 收入 − 支出（不含“待删除”流水）<br>历史总账（各学期累计）：<b>¥${fmtMoney(historyTotal())}</b></div>
+  <div class="calc-note">历史总账 <b>¥${fmtMoney(historyTotal())}</b></div>
   ${expenseBreakdownHTML(semId)}
   </div>`;
 }
@@ -6893,7 +6930,6 @@ function vwMain() {
     : '';
 
   return `
-  <div class="mt">欢迎来到 <span class="cls">${esc(DB.settings.class_name)}</span> 班费公示平台</div>
   ${noticeCard()}
   ${todoCardHTML()}
   ${func}
@@ -6927,14 +6963,13 @@ function vwRecords() {
   const f = state.filters;
   const recs = getFilteredRecords();
   const multiYear = new Set(months.map(m => m.slice(0, 4))).size > 1;
-  const monthLabel = m => multiYear ? `${m.slice(2)}年${Number(m.slice(5))}月` : `${m.slice(5)}月`;
+  const monthLabel = m => multiYear ? `${m.slice(2, 4)}年${Number(m.slice(5))}月` : `${m.slice(5)}月`;
   const monthChips = `<span class="chip ${f.month === 'all' ? 'on' : ''}" data-m="all" onclick="setMonth('all')">全部月份</span>` +
     months.map(m => `<span class="chip ${f.month === m ? 'on' : ''}" data-m="${m}" onclick="setMonth('${m}')">${monthLabel(m)}</span>`).join('');
   const hasFilter = f.type !== 'all' || f.month !== 'all' || f.keyword || f.start || f.end;
   let fInc = 0, fExp = 0;
   recs.forEach(r => { if (!r.pending_delete) { if (r.type === 'income') fInc += Number(r.amount || 0); else fExp += Number(r.amount || 0); } });
   return `
-  <div class="mt" style="font-size:18px;margin-bottom:12px">全部流水明细</div>
   ${semSelect()}
   <div class="sync-line" id="syncBadge">${uxSyncBadgeHTML()}</div>
   ${statsHTML(sem.id)}
@@ -6946,10 +6981,10 @@ function vwRecords() {
     <div class="filter-row filter-months">${monthChips}</div>
     <div class="filter-row date-filter-row"><input class="field" type="date" id="ds" value="${f.start}" onchange="f_start(this.value)" aria-label="开始日期"><span class="date-sep" style="color:var(--ink-soft)">至</span><input class="field" type="date" id="de" value="${f.end}" onchange="f_end(this.value)" aria-label="结束日期"><button class="btn btn-ghost btn-sm date-clear" onclick="resetDate()">清除</button></div>
   </div>
-  <div class="filter-summary" id="filterSummary">${hasFilter ? `筛选命中 ${recs.length} 笔 · 收入 ¥${fmtMoney(fInc)} · 支出 ¥${fmtMoney(fExp)}（下方导出按当前筛选结果）` : ''}</div>
+  <div class="filter-summary" id="filterSummary">${hasFilter ? `筛选结果 ${recs.length} 笔 · 收入 ¥${fmtMoney(fInc)} · 支出 ¥${fmtMoney(fExp)}` : ''}</div>
 
   <div class="folder">
-    <div class="folder-tab">全部流水（按月分组）</div>
+    <div class="folder-tab">全部流水</div>
     <div class="folder-strip"></div>
     <div class="folder-body" id="recordsListCard">${monthlyGroupedListHTML(recs)}</div>
   </div>`;
@@ -6981,7 +7016,7 @@ function refreshRecords() {
     const hasF = f.type !== 'all' || f.month !== 'all' || f.keyword || f.start || f.end;
     let fInc = 0, fExp = 0;
     recs.forEach(r => { if (!r.pending_delete) { if (r.type === 'income') fInc += Number(r.amount || 0); else fExp += Number(r.amount || 0); } });
-    fs.textContent = hasF ? `筛选命中 ${recs.length} 笔 · 收入 ¥${fmtMoney(fInc)} · 支出 ¥${fmtMoney(fExp)}（导出按当前筛选结果）` : '';
+    fs.textContent = hasF ? `筛选结果 ${recs.length} 笔 · 收入 ¥${fmtMoney(fInc)} · 支出 ¥${fmtMoney(fExp)}` : '';
   }
 }
 function setMonth(m) {
@@ -7001,52 +7036,45 @@ function f_keyword(v) { state.filters.keyword = v; refreshRecords(); }
 function vwFeedback() {
   if (!isLoggedIn()) {
     return `
-      <div class="mt" style="font-size:18px">${icon('chat')} 我要反馈</div>
       <div class="card" style="margin-top:14px;text-align:center;">
         <div style="font-size:32px;line-height:1;margin-bottom:10px;color:var(--orange);">${icon('lock-closed')}</div>
-        <div style="font-size:15px;line-height:1.8;margin-bottom:8px;"><b>反馈需登录学号提交</b></div>
-        <div style="font-size:13.5px;color:var(--ink-soft);line-height:1.8;margin-bottom:16px;">这样做是为了防止匿名乱刷垃圾信息。<br>提交时可勾选「匿名提交」，公开页面只显示“匿名”，学号仅管理员可见。<br>如果暂时不方便登录，也可以直接告诉生活委员或总管理员。</div>
-        <button class="btn btn-primary btn-block" onclick="openLogin()">学号登录后反馈</button>
-        <button class="btn btn-ghost btn-block" style="margin-top:10px;" onclick="go('main', false)">返回公开账本</button>
+        <div style="font-size:15px;line-height:1.8;margin-bottom:16px;"><b>登录后即可提交反馈</b></div>
+        <button class="btn btn-primary btn-block" onclick="openLogin()">去登录</button>
       </div>
     `;
   }
-  return `<div class="mt" style="font-size:18px">${icon('chat')} 我要反馈</div><div class="card" style="margin-top:14px">
+  return `<div class="card" style="margin-top:14px">
     <div style="font-size:14px;color:var(--ink-soft);margin-bottom:12px;">${icon('person')} ${esc(state.user.name)} (${esc(state.user.role)})</div>
-    <div class="form-line"><label for="fb_content">反馈内容</label>
-      <textarea class="field" id="fb_content" rows="4" placeholder="请描述你的问题或建议（不超过200字）" maxlength="200" oninput="const c=document.getElementById('fb_count'); if(c)c.textContent=this.value.length"></textarea>
+    <div class="form-line">
+      <textarea class="field" id="fb_content" rows="4" aria-label="反馈内容" placeholder="请描述你的问题或建议" maxlength="200" oninput="const c=document.getElementById('fb_count'); if(c)c.textContent=this.value.length"></textarea>
       <div class="char-count" style="text-align:right;font-size:12px;color:var(--ink-soft);margin-top:4px;"><span id="fb_count">0</span>/200</div>
     </div>
     <div class="form-line">
-      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;min-height:36px;">
-        <input type="checkbox" id="fb_anon" style="width:18px;height:18px;"> 匿名提交（公开区隐藏姓名）
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer;min-height:44px;">
+        <input type="checkbox" id="fb_anon" style="width:18px;height:18px;"> 匿名提交
       </label>
     </div>
-    <div style="display:flex;gap:10px;margin-top:6px">
-      <button class="btn btn-ghost btn-block" onclick="back()">取消</button>
-      <button class="btn btn-primary btn-block" onclick="submitFeedback()">提交反馈</button>
-    </div>
-    </div>
-    <div style="font-size:13px;color:var(--ink-soft);text-align:center;margin-top:8px;">反馈会在管理员审核后公开显示，管理员回复后会有小红点提醒</div>`;
+    <button class="btn btn-primary btn-block" style="margin-top:6px" onclick="submitFeedback()">提交反馈</button>
+    </div>`;
 }
 
 function vwAccount() {
   if (!isAdmin()) return emptyBox('lock-closed', '暂无权限查看此页面');
-  return `<div class="mt" style="font-size:18px">${icon('person')} 账号管理</div><div class="card" style="margin-top:14px">${DB.accounts.map(a => `<div class="kv"><div class="k"><div class="n">${esc(a.name)}</div><div class="s">学号 ${esc(a.student_id)} · ${esc(a.role)}</div></div><button class="btn btn-ghost btn-xs" onclick="editAcc('${a.student_id}')">编辑</button>${a.student_id !== '00' ? `<button class="btn btn-red btn-xs" onclick="delAcc('${a.student_id}')">删除</button>` : ''}</div>`).join('')}<button class="btn btn-primary btn-block" style="margin-top:12px" onclick="addAcc()">+ 新增账号</button></div>
-  <div class="info-note" style="margin-top:12px"><b>成员忘记密码？</b>前端无法直接修改他人密码，需由总管理员在 Supabase 后台重置。<br><button type="button" class="btn btn-ghost btn-block" style="margin-top:8px;" onclick="openResetPwdGuide()">查看重置密码方法（一步步操作）</button></div>`;
+  return `<div class="card" style="margin-top:4px">${DB.accounts.map(a => `<div class="kv"><div class="k"><div class="n">${esc(a.name)}</div><div class="s">学号 ${esc(a.student_id)} · ${esc(a.role)}</div></div><button class="btn btn-ghost btn-xs" onclick="editAcc('${a.student_id}')">编辑</button>${a.student_id !== '00' ? `<button class="btn btn-red btn-xs" onclick="delAcc('${a.student_id}')">删除</button>` : ''}</div>`).join('')}<button class="btn btn-primary btn-block" style="margin-top:12px" onclick="addAcc()">新增账号</button></div>
+  <button type="button" class="btn btn-ghost btn-block" style="margin-top:10px" onclick="openResetPwdGuide()">重置成员密码方法</button>`;
 }
 function openResetPwdGuide(sid) {
   const sidVal = sid || '';
   openModal('重置成员密码方法', `
-    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 10px;line-height:1.75;">总管理员在电脑上打开 Supabase 后台操作（约 30 秒）：</p>
+    <p style="font-size:13.5px;color:var(--ink-soft);margin:0 0 10px;line-height:1.75;">在电脑上打开 Supabase 后台操作：</p>
     <ol style="font-size:13.5px;line-height:1.9;padding-left:20px;margin:0 0 12px;color:var(--ink);">
       <li>进入 Supabase 项目 → 左侧 <b>Authentication</b> → <b>Users</b></li>
       <li>在列表搜索邮箱 <code>${esc(sidVal || '学号') + '@banfei.local'}</code></li>
       <li>点击该用户右侧 <b>…</b> 菜单 → <b>Reset password</b>（或直接 Edit user 设置新密码）</li>
       <li>把新密码告知该同学，并提醒他登录后在「设置 → 修改密码」改成自己的密码</li>
     </ol>
-    <div class="info-note">注意：邮箱后缀 <code>@banfei.local</code> 是虚拟域名，不要点发送重置邮件，直接手动设置新密码即可。</div>
-    <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="closeModal()">知道了</button>
+    <div class="info-note">邮箱 <code>@banfei.local</code> 是虚拟域名，请直接手动设置新密码，不要发送重置邮件。</div>
+    <button class="btn btn-primary btn-block" style="margin-top:14px;" onclick="closeModal()">关闭</button>
   `);
 }
 
@@ -7137,14 +7165,14 @@ function invoiceFieldHTML() {
         <img src="${esc(safeImgSrc(current))}" alt="发票预览">
         <button type="button" class="inv-remove" onclick="clearInvoiceField()" title="移除">×</button>
       </div>
-      <div class="inv-meta">${isNew ? icon('attach') + ' 新发票已就绪，保存后生效' : '当前已有发票（点 × 可移除）'}</div>
+      ${isNew ? `<div class="inv-meta">保存后生效</div>` : ''}
     `;
   }
   return `
     <div class="inv-drop" onclick="document.getElementById('f_invoice').click()">
       <div class="inv-ico">${icon('attach')}</div>
-      <div style="font-size:14px;font-weight:600;margin-top:4px;">点击上传发票 / 收据</div>
-      <div class="inv-tip">可选 · 支持 JPG / PNG · 原图不超过 5MB</div>
+      <div style="font-size:14px;font-weight:600;margin-top:4px;">上传发票 / 收据</div>
+      <div class="inv-tip">JPG / PNG，不超过 5MB</div>
     </div>
   `;
 }
@@ -7179,32 +7207,28 @@ function vwEdit() {
   const curPurpose = r ? String(r.purpose || '').trim() : '';
   setTimeout(uxSyncPurposeChips, 0);
   return `
-  <div class="mt" style="font-size:18px">${editing ? '修改记录' : '新增记录'}</div>
-  <div class="card" style="margin-top:14px">
+  <div class="card" style="margin-top:4px">
     <div class="form-line"><label for="f_date">交易日期</label><input class="field" id="f_date" type="date" value="${esc(defaultDate)}"></div>
     <div class="form-line"><label>收支类型</label>
       <div class="radio-row">
         <label style="min-height:40px;"><input type="radio" name="tp" value="income" ${defaultType === 'income' ? 'checked' : ''}> 收入</label>
         <label style="min-height:40px;"><input type="radio" name="tp" value="expense" ${defaultType === 'expense' ? 'checked' : ''}> 支出</label>
       </div></div>
-    <div class="form-line"><label for="f_purpose">用途或事由（必填）</label>
-      <input class="field" id="f_purpose" maxlength="200" value="${r ? esc(r.purpose) : ''}" placeholder="点下方标签快速填入，或手动输入" oninput="uxSyncPurposeChips();const c=document.getElementById('purposeCount');if(c)c.textContent=this.value.length">
+    <div class="form-line"><label for="f_purpose">用途</label>
+      <input class="field" id="f_purpose" maxlength="200" value="${r ? esc(r.purpose) : ''}" placeholder="填写用途或事由" oninput="uxSyncPurposeChips()">
       <div class="preset-chips">${PURPOSE_PRESETS.map(p => `<button type="button" class="preset-chip ${curPurpose === p.short ? 'on' : ''}" data-label="${p.short}" onclick="pickPurposeTag('${p.short}')">${p.short}</button>`).join('')}</div>
-      <div style="font-size:12px;color:var(--ink-soft);margin-top:6px;">不超过 200 字（<span id="purposeCount">${r ? esc(r.purpose).length : 0}</span>/200）</div>
     </div>
-    <div class="form-line"><label for="f_amount">金额（正数）</label>
+    <div class="form-line"><label for="f_amount">金额</label>
       <input class="field" id="f_amount" type="text" inputmode="decimal" autocomplete="off" value="${r ? esc(r.amount) : ''}" placeholder="0.00" onkeydown="if(event.key==='Enter')saveRecord(false)">
-      <div style="font-size:12px;color:var(--ink-soft);margin-top:4px;">单笔不超过 ¥999.99，最多两位小数</div>
     </div>
-    <div class="form-line"><label for="f_handler">经手人</label><input class="field" id="f_handler" value="${esc(defaultHandler)}" placeholder="填写经手人（自动记住上次）"></div>
+    <div class="form-line"><label for="f_handler">经手人</label><input class="field" id="f_handler" value="${esc(defaultHandler)}" placeholder="经手人姓名"></div>
     <div class="form-line">
-      <label>发票 / 收据（可选）</label>
+      <label>发票 / 收据</label>
       <input type="file" id="f_invoice" accept="image/*" onchange="onInvoiceSelect(this)" style="display:none">
       <div id="invPreview">${invoiceFieldHTML()}</div>
-      <div class="inv-privacy">隐私提醒：上传前请先涂抹手机号、详细住址、身份证号等个人信息。</div>
+      <div class="inv-privacy">上传前请先遮挡手机号、住址等个人信息</div>
     </div>
     <div class="edit-actions" style="display:flex;gap:10px;margin-top:8px">
-      <button class="btn btn-ghost edit-cancel" onclick="back()">取消</button>
       <button class="btn btn-primary btn-block edit-save" id="saveRecordBtn" onclick="saveRecord(false)">保存</button>
     </div>
     ${editing ? '' : `<button type="button" class="btn btn-teal-line" id="saveMoreBtn" onclick="saveRecord(true)">保存并再记一笔</button>`}
@@ -7308,8 +7332,7 @@ function openImg(id) {
       </div>
       <p style="font-size:14px;font-weight:600;text-align:center;margin:12px 0 2px;color:var(--ink)">${esc(r.purpose)}</p>
       <p style="font-size:13px;color:var(--ink-soft);text-align:center;margin:0">${esc(r.date)} · 金额 ¥${fmtMoney(r.amount)} · 经手：${esc(r.handler)}</p>
-      <p class="inv-modal-full-hint" style="text-align:center;margin:8px 0 12px;">点开大图可放大查看细节</p>
-      <button type="button" class="btn btn-primary btn-block" onclick="uxOpenCurrentInvFullscreen()">查看全屏大图</button>
+      <button type="button" class="btn btn-primary btn-block" style="margin-top:12px" onclick="uxOpenCurrentInvFullscreen()">查看全屏大图</button>
     </div>
   `;
   document.getElementById('imgBody').className = 'modal';
@@ -7415,7 +7438,7 @@ async function copyPublicSummary() {
 }
 async function copyPublicLink() {
   const ok = await uxCopyText(uxPublicUrl());
-  toast(ok ? '公开账本链接已复制（带 ?view=public，点开直达账本）' : '复制失败', ok ? 'success' : 'warn', 3000);
+  toast(ok ? '链接已复制' : '复制失败', ok ? 'success' : 'warn', 3000);
 }
 async function sharePublicLink() {
   const url = uxPublicUrl();
@@ -7431,21 +7454,19 @@ async function sharePublicLink() {
 function openShareDialog() {
   closeToolFab();
   openModal('分享与导出', `
-    <p style="font-size:13px;color:var(--ink-soft);margin:0 0 10px;line-height:1.7;">链接带直达参数，同学点开<b>不用登录</b>直接进入账本。</p>
     <div class="share-grid">
-      <button type="button" class="share-btn" onclick="copyPublicSummary()"><span class="t">${icon('clipboard-task-list')}复制公示文案</span><span class="d">自动生成收支小结+链接，直接发群</span></button>
-      <button type="button" class="share-btn" onclick="sharePublicLink()"><span class="t">${icon('arrow-up-right')}转发账本链接</span><span class="d">支持系统分享，不支持则复制链接</span></button>
-      <button type="button" class="share-btn" onclick="openPosterPreview()"><span class="t">${icon('receipt')}生成公示长图</span><span class="d">含汇总、占比、明细与直达二维码</span></button>
-      <button type="button" class="share-btn" onclick="copyPublicLink()"><span class="t">${icon('attach')}复制直达链接</span><span class="d">免登录公开账本地址</span></button>
+      <button type="button" class="share-btn" onclick="copyPublicSummary()"><span class="t">${icon('clipboard-task-list')}复制公示文案</span></button>
+      <button type="button" class="share-btn" onclick="sharePublicLink()"><span class="t">${icon('arrow-up-right')}转发账本链接</span></button>
+      <button type="button" class="share-btn" onclick="openPosterPreview()"><span class="t">${icon('receipt')}生成公示长图</span></button>
+      <button type="button" class="share-btn" onclick="copyPublicLink()"><span class="t">${icon('attach')}复制直达链接</span></button>
     </div>
     <div class="share-sec-title">导出当前${state.view === 'records' ? '筛选结果' : '学期全部流水'}（${curSem() ? getRecordsForExport().length : 0} 笔）</div>
     <div class="export-grid">
-      <button type="button" class="export-mini" onclick="closeModal();exportRecords('csv')">CSV 表格</button>
-      <button type="button" class="export-mini" onclick="closeModal();exportRecords('html')">HTML 网页</button>
+      <button type="button" class="export-mini" onclick="closeModal();exportRecords('csv')">CSV</button>
+      <button type="button" class="export-mini" onclick="closeModal();exportRecords('html')">HTML</button>
       <button type="button" class="export-mini" onclick="closeModal();exportRecords('md')">Markdown</button>
       <button type="button" class="export-mini" onclick="closeModal();exportRecords('pdf')">PDF 打印</button>
     </div>
-    <div class="info-note" style="margin-top:12px">CSV 可用 Excel 直接打开（已处理中文编码）。</div>
   `);
 }
 function openExportDialog() { openShareDialog(); }
