@@ -1220,25 +1220,6 @@ body.dark-mode .home-wrap .login-form{--lf-bg:#8A6045;}
 .home-wrap .lf-btn.lf-secondary:active{transform:translate(2px,2px);box-shadow:1px 1px rgba(43,36,24,.2);}
 .foot.home-foot{margin-top:38px;}
 
-/* ==================== 顶部更多菜单 ==================== */
-.nav-title{max-width:calc(100% - 224px);}
-.nav-right{gap:6px;padding-right:6px;}
-.nav-right .theme-switch{padding:5px 0;}
-.nav-more{position:relative;display:flex;align-items:center}
-.nav-more-btn{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:none;background:none;color:var(--ink);border-radius:10px;cursor:pointer;padding:0;font-family:inherit}
-.nav-more-btn:hover{background:var(--orange-soft)}
-.nav-more-btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-.nav-more-btn .ic{width:22px;height:22px;vertical-align:middle}
-.nav-more-btn.has-dot::after{content:"";position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;background:#C94F43;box-shadow:0 0 0 2px var(--bg)}
-.nav-more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:168px;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.14);padding:6px;display:none;z-index:60}
-.nav-more-menu.open{display:block}
-.nav-more-item{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border:none;background:none;color:var(--ink);font-family:inherit;font-size:14.5px;border-radius:8px;cursor:pointer;text-align:left;white-space:nowrap}
-.nav-more-item:hover{background:var(--orange-soft)}
-.nav-more-item:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
-.nav-more-item .ic{width:18px;height:18px;flex-shrink:0;color:var(--ink-soft)}
-.nav-more-item .red-dot{position:static;margin-left:auto;box-shadow:none}
-#toolFab{display:none!important}
-
 /* ==================== 账簿横线内页（test 试版） ==================== */
 body{--ledger-ink:#3A2E25;--ledger-line:#DCD2C4;--ledger-line-soft:#E8E0D4;--ledger-accent:#7A4E32;--ledger-btn:#FBF8F2;--ledger-btn-line:#D2C2AE;}
 body.dark-mode{--ledger-ink:#EFEAE3;--ledger-line:#4A433B;--ledger-line-soft:#38332D;--ledger-accent:#E0B99E;--ledger-btn:#2A2724;--ledger-btn-line:#54493E;}
@@ -1332,6 +1313,30 @@ body.dark-mode .action-row .action-btn.teal,body.dark-mode .func .action-btn.tea
 
 <div class="mask" id="modal" onclick="if(event.target===this)closeModal()">
   <div class="modal" id="modalBody"></div>
+</div>
+
+<div class="tool-fab hidden" id="toolFab">
+  <button class="tool-item i1" onclick="openInboxFromFab()" aria-label="信箱">
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+	  <path d="M3 7l9 6 9-6"/>
+	  <rect x="3" y="5" width="18" height="14" rx="2"/>
+	</svg>
+	<span class="red-dot hidden" id="inboxDot"></span>
+  </button>
+  <button class="tool-item i2" onclick="openSettings()" aria-label="设置">
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+	  <circle cx="12" cy="12" r="3"/>
+	  <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+	</svg>
+  </button>
+  <button class="tool-main" onclick="toggleToolFab()" aria-label="工具菜单">
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+	  <line class="bar bar-1" x1="4" y1="12" x2="20" y2="12"/>
+	  <line class="bar bar-2" x1="4" y1="12" x2="20" y2="12"/>
+	  <line class="bar bar-3" x1="4" y1="12" x2="20" y2="12"/>
+	</svg>
+	<span class="red-dot hidden" id="toolMainDot"></span>
+  </button>
 </div>
 <div class="mask" id="imgMask" onclick="if(event.target===this)closeModal()">
   <div class="modal" id="imgBody"></div>
@@ -3689,12 +3694,13 @@ const BOOT_TEXTS = [
   '正在整理页面内容'
 ];
 const THEMES = {
-  orange: { name: '暖橙', main: '#A34F30', light: { main: '#A34F30', dark: '#853D23', soft: '#F3E4DA' }, dark:  { main: '#D67A55', dark: '#B8633F', soft: '#3D2E26' } },
-  teal:   { name: '青绿', main: '#3D6F5F', light: { main: '#3D6F5F', dark: '#2C5447', soft: '#E3F0EC' }, dark:  { main: '#7BB3A3', dark: '#4C8B7B', soft: '#2A3B35' } },
-  blue:   { name: '雾蓝', main: '#48617A', light: { main: '#48617A', dark: '#344B61', soft: '#EAF0F3' }, dark:  { main: '#7BA3B8', dark: '#5B8499', soft: '#24323D' } },
-  purple: { name: '藕紫', main: '#6B5C7A', light: { main: '#6B5C7A', dark: '#534662', soft: '#F0EBF2' }, dark:  { main: '#B29BC3', dark: '#8A76A0', soft: '#2E2535' } },
-  clay:   { name: '陶土', main: '#86603F', light: { main: '#86603F', dark: '#68482E', soft: '#F1E6DC' }, dark:  { main: '#C99177', dark: '#9C6E53', soft: '#3D2C20' } },
-  ink:    { name: '墨绿', main: '#2E4038', light: { main: '#2E4038', dark: '#1F2E28', soft: '#E0EAE5' }, dark:  { main: '#7BA393', dark: '#4C7A6A', soft: '#1D2A24' } }
+  /* 强调色相参考成熟配色预设（Everforest 橙/绿、Tokyo Night 蓝、Rosé Pine 紫藤、Kanagawa 秋黄、深林绿），按莫兰迪低饱和 + AA 对比度调深 */
+  orange: { name: '暖橙', main: '#A65B33', light: { main: '#A65B33', dark: '#8A4826', soft: '#F2E3D9' }, dark:  { main: '#D8946B', dark: '#B26F44', soft: '#3D2B22' } },
+  teal:   { name: '青绿', main: '#46755F', light: { main: '#46755F', dark: '#33594A', soft: '#E3EFE9' }, dark:  { main: '#82B89F', dark: '#5D9078', soft: '#26352E' } },
+  blue:   { name: '雾蓝', main: '#4A6C9B', light: { main: '#4A6C9B', dark: '#37537C', soft: '#E8EDF5' }, dark:  { main: '#8AA8CF', dark: '#6A88B4', soft: '#232E3C' } },
+  purple: { name: '藕紫', main: '#7A5E96', light: { main: '#7A5E96', dark: '#5F4878', soft: '#EFEAF4' }, dark:  { main: '#B39BD1', dark: '#8E76AF', soft: '#2D2536' } },
+  clay:   { name: '陶土', main: '#8A6A45', light: { main: '#8A6A45', dark: '#6B5233', soft: '#F1E9DC' }, dark:  { main: '#CBA476', dark: '#A37F55', soft: '#39301F' } },
+  ink:    { name: '墨绿', main: '#35524A', light: { main: '#35524A', dark: '#243B33', soft: '#E2EBE7' }, dark:  { main: '#84AC9A', dark: '#5E8776', soft: '#1E2B25' } }
 };
 const RADIUS_MAP = { sm: '6px', md: '10px', lg: '14px' };
 const RADIUS_SM_MAP = { sm: '4px', md: '6px', lg: '8px' };
@@ -4254,8 +4260,6 @@ function updateRedDots() {
 	if (show) { el.textContent = text; el.classList.remove('hidden'); }
 	else { el.classList.add('hidden'); }
   });
-  const moreBtn = document.getElementById('navMoreBtn');
-  if (moreBtn) moreBtn.classList.toggle('has-dot', show && !!state.user);
 }
 
 function markInboxSeen() {
@@ -5890,28 +5894,6 @@ function closeToolFab(){
   const fab = document.getElementById('toolFab');
   if (fab) fab.classList.remove('open');
 }
-function toggleNavMore(e){
-  if (e) e.stopPropagation();
-  const menu = document.getElementById('navMoreMenu');
-  const btn = document.getElementById('navMoreBtn');
-  if (!menu) return;
-  const open = !menu.classList.contains('open');
-  menu.classList.toggle('open', open);
-  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-function closeNavMore(){
-  const menu = document.getElementById('navMoreMenu');
-  const btn = document.getElementById('navMoreBtn');
-  if (menu) menu.classList.remove('open');
-  if (btn) btn.setAttribute('aria-expanded', 'false');
-}
-document.addEventListener('click', e => {
-  const more = document.getElementById('navMore');
-  if (more && !more.contains(e.target)) closeNavMore();
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeNavMore();
-});
 function openInboxFromFab(){
   closeToolFab();
   if (!state.user) { openLogin(); return; }
@@ -5959,10 +5941,14 @@ function renderCore() {
   if (fab) fab.classList.toggle('hidden', isHome);
   if (isHome) closeToolFab();
 
-  let title = '班费公示';
-  if (state.view === 'home') title = '班费公示';
+  let title = '班费公示平台';
+  if (state.view === 'home') title = '班费公示平台';
   else if (state.view === 'main') {
-	title = '班费公示';
+	if (isVisitor()) title = '访客主页';
+	else if (isAdmin()) title = '总管理员主页';
+	else if (isKeeper()) title = '生活委员主页';
+	else if (isLoggedIn()) title = '班级成员主页';
+	else title = '访客主页';
   } else if (state.view === 'records') title = '全部流水';
   else if (state.view === 'edit') title = state.editingId ? '修改记录' : '新增记录';
   else if (state.view === 'admin') title = '管理后台';
@@ -6023,13 +6009,6 @@ function renderCore() {
 		</g>
 	  </svg>
 	</label>
-	<div class="nav-more" id="navMore">
-	  <button class="nav-more-btn" type="button" id="navMoreBtn" aria-label="更多功能" aria-haspopup="menu" aria-expanded="false" onclick="toggleNavMore(event)">${icon('more-horizontal')}</button>
-	  <div class="nav-more-menu" id="navMoreMenu" role="menu" aria-label="更多功能">
-		${state.user ? `<button class="nav-more-item" type="button" role="menuitem" onclick="closeNavMore();openInboxFromFab()">${icon(isAdmin() ? 'clipboard-task-list' : 'mail')}<span>${isAdmin() ? '审批中心' : '我的信箱'}</span><span class="red-dot hidden" id="inboxDot"></span></button>` : ''}
-		<button class="nav-more-item" type="button" role="menuitem" onclick="closeNavMore();openSettings()">${icon('settings')}<span>设置</span></button>
-	  </div>
-	</div>
   `;
   document.getElementById('navRight').innerHTML = right;
 
@@ -7230,7 +7209,8 @@ function vwEdit() {
   const curPurpose = r ? String(r.purpose || '').trim() : '';
   setTimeout(uxSyncPurposeChips, 0);
   return `
-  <div class="card" style="margin-top:4px">
+  <div class="mt" style="font-size:18px">${editing ? '修改记录' : '新增记录'}</div>
+  <div class="card" style="margin-top:14px">
     <div class="form-line"><label for="f_date">交易日期</label><input class="field" id="f_date" type="date" value="${esc(defaultDate)}"></div>
     <div class="form-line"><label>收支类型</label>
       <div class="radio-row">
@@ -7252,6 +7232,7 @@ function vwEdit() {
       <div class="inv-privacy">上传前请先遮挡手机号、住址等个人信息</div>
     </div>
     <div class="edit-actions" style="display:flex;gap:10px;margin-top:8px">
+      <button class="btn btn-ghost edit-cancel" onclick="back()">取消</button>
       <button class="btn btn-primary btn-block edit-save" id="saveRecordBtn" onclick="saveRecord(false)">保存</button>
     </div>
     ${editing ? '' : `<button type="button" class="btn btn-teal-line" id="saveMoreBtn" onclick="saveRecord(true)">保存并再记一笔</button>`}
