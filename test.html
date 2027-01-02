@@ -39,7 +39,6 @@
 		--expense:#B5694A; --expense-soft:#F5E7DE;
 		--red:#B85347; --red-soft:#F7E7E4; --red-dark:#8A3A30;
 		--stamp:#B53A2D; --stamp-soft:rgba(181,58,45,.08);
-		--navbar-bg:rgba(250,248,243,.88);
 		--radius:10px; --radius-sm:6px;
 		--shadow-card:0 1px 0 rgba(0,0,0,.04), 0 2px 8px -2px rgba(0,0,0,.08);
 		--shadow-btn:0 1px 2px rgba(43,36,24,.06);
@@ -76,7 +75,6 @@
 		--expense: #D48765; --expense-soft: #3D2B22;
 		--red: #D67A6A; --red-soft: #3D2824; --red-dark: #9A4A3E;
 		--stamp: #C96050; --stamp-soft: rgba(201,96,80,.12);
-		--navbar-bg:rgba(28,26,24,.88);
 		--shadow-card: 0 1px 0 rgba(0,0,0,.3), 0 2px 8px -2px rgba(0,0,0,.4);
 		--shadow-btn: 0 1px 2px rgba(0,0,0,.3);
 		--shadow-modal: 0 30px 70px -20px rgba(0,0,0,.7);
@@ -110,8 +108,9 @@
   .app{max-width:460px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;transition:background .3s}
 
   .navbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;height:60px;padding:0 6px;
-		background:var(--navbar-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+		background:rgba(250,248,243,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
 		border-bottom:1px solid var(--line);transition:background .3s,border-color .3s}
+  body.dark-mode .navbar{background:rgba(28,26,24,.88)}
   body.booting .navbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg);}
   .nav-slot{width:84px;flex:0 0 auto;display:flex;align-items:center;min-height:1px}
   .nav-slot.left{justify-content:flex-start}
@@ -636,17 +635,10 @@
   .settings-section{margin-bottom: 22px;}
   .settings-section:last-child{ margin-bottom: 4px; }
   .settings-label{font-size: 12px;font-weight: 600;color: var(--ink-soft);margin-bottom: 10px;letter-spacing: .02em;}
-  .theme-grid{display: grid;grid-template-columns: repeat(3, 1fr);gap: 8px;}
-  .theme-card{display: flex;flex-direction: column;align-items: center;gap: 5px;padding: 8px 4px 7px;border: 1px solid var(--line);border-radius: var(--radius-sm);background: var(--card);cursor: pointer;font-family: inherit;min-height: 72px;transition: border-color .15s, box-shadow .15s;}
-  .theme-card:active{transform: scale(.97);}
-  .theme-card.active{border-color: var(--orange);box-shadow: 0 0 0 1px var(--orange) inset;}
-  .theme-mini{display: flex;flex-direction: column;justify-content: center;gap: 3px;width: 100%;flex: 1;border-radius: 6px;border: 1px solid;padding: 7px 9px;box-sizing: border-box;}
-  .theme-mini i{display: block;}
-  .theme-mini .m-ac{width: 10px;height: 10px;border-radius: 50%;}
-  .theme-mini .m-ln{width: 100%;height: 3px;border-radius: 2px;}
-  .theme-mini .m-ln.short{width: 60%;}
-  .theme-card-name{font-size: 12px;font-weight: 600;color: var(--ink-soft);}
-  .theme-card.active .theme-card-name{color: var(--orange);}
+  .theme-swatches{display: grid;grid-template-columns: repeat(6, 1fr);gap: 10px;}
+  .theme-swatch{position: relative;aspect-ratio: 1;border-radius: 50%;border: none;cursor: pointer;transition: transform .15s, box-shadow .15s;padding: 0;box-shadow: 0 1px 3px rgba(0,0,0,.18);}
+  .theme-swatch:active{ transform: scale(.9); }
+  .theme-swatch.active{box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ink), 0 1px 3px rgba(0,0,0,.18);}
 
   .segmented{display: flex;background: rgba(255,255,255,.6);border-radius: 8px;padding: 3px;gap: 3px;}
   body.dark-mode .segmented{ background: rgba(255,255,255,.06); }
@@ -3696,38 +3688,13 @@ const BOOT_TEXTS = [
   '正在加载流水记录',
   '正在整理页面内容'
 ];
-/* 内置主题：OpenCode 式语义化调色板，每个主题自带深浅两套完整配色 */
 const THEMES = {
-  orange: {
-    name: '暖橙',
-    light: { bg: '#FAF8F3', card: '#FFFFFF', cardSoft: '#F5F1E9', line: '#EAE3D6', ink: '#2B2A27', inkSoft: '#938D80', inkFaint: '#C9C2B4', accent: '#C1633E', accentDark: '#A34F30', accentSoft: '#F3E4DA', foot: '#76614E' },
-    dark:  { bg: '#1C1A18', card: '#2A2724', cardSoft: '#33302C', line: '#3D3934', ink: '#EFEAE3', inkSoft: '#A69B8E', inkFaint: '#6B6358', accent: '#D67A55', accentDark: '#B8633F', accentSoft: '#3D2E26', foot: '#B5A18F' }
-  },
-  teal: {
-    name: '青绿',
-    light: { bg: '#F7FAF8', card: '#FFFFFF', cardSoft: '#EDF3F0', line: '#DDE8E3', ink: '#28302C', inkSoft: '#87928C', inkFaint: '#C3CFC9', accent: '#3D6F5F', accentDark: '#2C5447', accentSoft: '#E3F0EC', foot: '#5C7266' },
-    dark:  { bg: '#171C19', card: '#242B27', cardSoft: '#2B332E', line: '#353D38', ink: '#E6EEE9', inkSoft: '#98A69E', inkFaint: '#5F6B64', accent: '#7BB3A3', accentDark: '#4C8B7B', accentSoft: '#2A3B35', foot: '#9FB5A9' }
-  },
-  blue: {
-    name: '雾蓝',
-    light: { bg: '#F7F9FA', card: '#FFFFFF', cardSoft: '#ECF1F4', line: '#DDE4E9', ink: '#272C30', inkSoft: '#868F97', inkFaint: '#C2CAD0', accent: '#48617A', accentDark: '#344B61', accentSoft: '#EAF0F3', foot: '#5B6E7E' },
-    dark:  { bg: '#171A1D', card: '#24282C', cardSoft: '#2B3034', line: '#353B40', ink: '#E6EAEE', inkSoft: '#98A2AB', inkFaint: '#5E6870', accent: '#7BA3B8', accentDark: '#5B8499', accentSoft: '#24323D', foot: '#A0B4C2' }
-  },
-  purple: {
-    name: '藕紫',
-    light: { bg: '#FAF8FA', card: '#FFFFFF', cardSoft: '#F1EDF4', line: '#E6E1EA', ink: '#2C2930', inkSoft: '#8E8A96', inkFaint: '#C9C4CF', accent: '#6B5C7A', accentDark: '#534662', accentSoft: '#F0EBF2', foot: '#6E6379' },
-    dark:  { bg: '#1A181D', card: '#28252E', cardSoft: '#2F2C38', line: '#3A3643', ink: '#ECEAF1', inkSoft: '#9F9AAB', inkFaint: '#656070', accent: '#B29BC3', accentDark: '#8A76A0', accentSoft: '#2E2535', foot: '#AFA4BC' }
-  },
-  clay: {
-    name: '陶土',
-    light: { bg: '#FAF7F3', card: '#FFFFFF', cardSoft: '#F3EDE4', line: '#E8E0D4', ink: '#2E2A25', inkSoft: '#938B7F', inkFaint: '#CCC3B6', accent: '#86603F', accentDark: '#68482E', accentSoft: '#F1E6DC', foot: '#766553' },
-    dark:  { bg: '#1B1815', card: '#292520', cardSoft: '#312C26', line: '#3D372F', ink: '#EFE9E1', inkSoft: '#A59B8D', inkFaint: '#696155', accent: '#C99177', accentDark: '#9C6E53', accentSoft: '#3D2C20', foot: '#B7A28D' }
-  },
-  ink: {
-    name: '墨绿',
-    light: { bg: '#F6F9F7', card: '#FFFFFF', cardSoft: '#E9F0EB', line: '#DAE4DD', ink: '#262E2A', inkSoft: '#7E8F88', inkFaint: '#BDCBC4', accent: '#2E4038', accentDark: '#1F2E28', accentSoft: '#E0EAE5', foot: '#53665C' },
-    dark:  { bg: '#151A17', card: '#222925', cardSoft: '#29302C', line: '#323B35', ink: '#E3EEE8', inkSoft: '#91A39A', inkFaint: '#59665F', accent: '#7BA393', accentDark: '#4C7A6A', accentSoft: '#1D2A24', foot: '#98B4A7' }
-  }
+  orange: { name: '暖橙', main: '#A34F30', light: { main: '#A34F30', dark: '#853D23', soft: '#F3E4DA' }, dark:  { main: '#D67A55', dark: '#B8633F', soft: '#3D2E26' } },
+  teal:   { name: '青绿', main: '#3D6F5F', light: { main: '#3D6F5F', dark: '#2C5447', soft: '#E3F0EC' }, dark:  { main: '#7BB3A3', dark: '#4C8B7B', soft: '#2A3B35' } },
+  blue:   { name: '雾蓝', main: '#48617A', light: { main: '#48617A', dark: '#344B61', soft: '#EAF0F3' }, dark:  { main: '#7BA3B8', dark: '#5B8499', soft: '#24323D' } },
+  purple: { name: '藕紫', main: '#6B5C7A', light: { main: '#6B5C7A', dark: '#534662', soft: '#F0EBF2' }, dark:  { main: '#B29BC3', dark: '#8A76A0', soft: '#2E2535' } },
+  clay:   { name: '陶土', main: '#86603F', light: { main: '#86603F', dark: '#68482E', soft: '#F1E6DC' }, dark:  { main: '#C99177', dark: '#9C6E53', soft: '#3D2C20' } },
+  ink:    { name: '墨绿', main: '#2E4038', light: { main: '#2E4038', dark: '#1F2E28', soft: '#E0EAE5' }, dark:  { main: '#7BA393', dark: '#4C7A6A', soft: '#1D2A24' } }
 };
 const RADIUS_MAP = { sm: '6px', md: '10px', lg: '14px' };
 const RADIUS_SM_MAP = { sm: '4px', md: '6px', lg: '8px' };
@@ -4183,22 +4150,12 @@ function applyPrimaryTheme(themeId){
   const t = THEMES[themeId] || THEMES.orange;
   const isDark = document.body.classList.contains('dark-mode');
   const c = isDark ? t.dark : t.light;
-  const vars = {
-	'--bg': c.bg, '--card': c.card, '--card-soft': c.cardSoft, '--line': c.line,
-	'--ink': c.ink, '--ink-soft': c.inkSoft, '--ink-faint': c.inkFaint,
-	'--orange': c.accent, '--orange-dark': c.accentDark, '--orange-soft': c.accentSoft,
-	'--foot-color': c.foot,
-	'--cls-fixed': t.light.accent, '--cls-fixed-dark': t.dark.accent,
-	'--navbar-bg': hexAlpha(c.bg, .88)
-  };
-  Object.keys(vars).forEach(function(k){
-	document.documentElement.style.setProperty(k, vars[k]);
-	document.body.style.setProperty(k, vars[k]);
-  });
-}
-function hexAlpha(hex, a){
-  const n = parseInt(hex.slice(1), 16);
-  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+  document.documentElement.style.setProperty('--orange', c.main);
+  document.documentElement.style.setProperty('--orange-dark', c.dark);
+  document.documentElement.style.setProperty('--orange-soft', c.soft);
+  document.body.style.setProperty('--orange', c.main);
+  document.body.style.setProperty('--orange-dark', c.dark);
+  document.body.style.setProperty('--orange-soft', c.soft);
 }
 
 function applyRadius(size){
@@ -4591,12 +4548,10 @@ function openSettings(){
   const radius = localStorage.getItem('theme_radius') || 'md';
   const motion = localStorage.getItem('theme_motion') !== 'off';
 
-  const isDarkNow = document.body.classList.contains('dark-mode');
-  const themeCardsHtml = Object.keys(THEMES).map(id => {
+  const themeSwatchesHtml = Object.keys(THEMES).map(id => {
 	const t = THEMES[id];
-	const p = isDarkNow ? t.dark : t.light;
 	const isActive = id === primaryId;
-	return `<button class="theme-card ${isActive ? 'active' : ''}" data-theme-id="${id}" onclick="selectTheme('${id}')" aria-pressed="${isActive}" aria-label="${esc(t.name)}主题"><span class="theme-mini" style="background:${p.bg};border-color:${p.line}"><i class="m-ac" style="background:${p.accent}"></i><i class="m-ln" style="background:${p.inkSoft}"></i><i class="m-ln short" style="background:${p.inkFaint}"></i></span><span class="theme-card-name">${esc(t.name)}</span></button>`;
+	return `<button class="theme-swatch ${isActive ? 'active' : ''}" data-theme-id="${id}" onclick="selectTheme('${id}')" style="background:${t.main};" title="${esc(t.name)}"></button>`;
   }).join('');
 
   const personalSection = isLoggedIn() ? `
@@ -4616,8 +4571,8 @@ function openSettings(){
   openModal('设置', `
 	${personalSection}
 	<div class="settings-section">
-	  <div class="settings-label">主题</div>
-	  <div class="theme-grid">${themeCardsHtml}</div>
+	  <div class="settings-label">主题色</div>
+	  <div class="theme-swatches">${themeSwatchesHtml}</div>
 	</div>
 	<div class="settings-section">
 	  <div class="settings-label">卡片圆角</div>
@@ -4658,11 +4613,9 @@ function openSettings(){
 function selectTheme(id){
   localStorage.setItem('theme_primary', id);
   applyPrimaryTheme(id);
-  updateThemeMeta();
-  document.querySelectorAll('.theme-card').forEach(el => {
-	const on = el.dataset.themeId === id;
-	el.classList.toggle('active', on);
-	el.setAttribute('aria-pressed', String(on));
+  document.querySelectorAll('.theme-swatch').forEach(el => {
+	if (el.dataset.themeId === id) el.classList.add('active');
+	else el.classList.remove('active');
   });
 }
 function selectRadius(size){
@@ -4678,17 +4631,11 @@ function selectMotion(enabled){
   if (seg) seg.querySelectorAll('button').forEach(b => { b.classList.toggle('active', (b.dataset.m === 'on') === enabled); });
 }
 function resetSettings(){
-   confirmAction('重置本地设置', '将把主题、圆角、动效恢复为默认值。', '确认重置', true, () => {
+   confirmAction('重置本地设置', '将把主题色、圆角、动效恢复为默认值。', '确认重置', true, () => {
 	localStorage.removeItem('theme_primary');
 	localStorage.removeItem('theme_radius');
 	localStorage.removeItem('theme_motion');
 	loadSettings();
-	updateThemeMeta();
-	document.querySelectorAll('.theme-card').forEach(el => {
-	  const on = el.dataset.themeId === 'orange';
-	  el.classList.toggle('active', on);
-	  el.setAttribute('aria-pressed', String(on));
-	});
 	closeModal();
 	setTimeout(openSettings, 150);
 	toast('已重置为默认设置', 'success');
@@ -6713,37 +6660,18 @@ function animateNums() {
   animateNumsCore();
 }
 
-function currentThemeBg(){
-  const t = THEMES[localStorage.getItem('theme_primary') || 'orange'] || THEMES.orange;
-  return document.body.classList.contains('dark-mode') ? t.dark.bg : t.light.bg;
-}
 function updateThemeMeta() {
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', currentThemeBg());
+  if (meta) meta.setAttribute('content', document.body.classList.contains('dark-mode') ? '#1C1A18' : '#FAF8F3');
 }
 function toggleTheme() {
   document.body.classList.toggle('dark-mode');
   const isDark = document.body.classList.contains('dark-mode');
   localStorage.setItem('theme', isDark ? 'dark' : 'light');
-  const bg = currentThemeBg();
-  document.documentElement.style.background = bg;
+  document.documentElement.style.background = isDark ? '#1C1A18' : '';
   document.documentElement.style.colorScheme = isDark ? 'dark' : '';
   applyPrimaryTheme(localStorage.getItem('theme_primary') || 'orange');
-  const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', bg);
-  // 设置弹窗若开着，主题卡预览同步切换到当前深浅模式
-  document.querySelectorAll('.theme-card').forEach(el => {
-	const t = THEMES[el.dataset.themeId];
-	if (!t) return;
-	const p = isDark ? t.dark : t.light;
-	const mini = el.querySelector('.theme-mini');
-	if (!mini) return;
-	mini.style.background = p.bg;
-	mini.style.borderColor = p.line;
-	mini.querySelector('.m-ac').style.background = p.accent;
-	mini.querySelector('.m-ln').style.background = p.inkSoft;
-	mini.querySelector('.m-ln.short').style.background = p.inkFaint;
-  });
+  updateThemeMeta();
 }
 
 function uxResolveInitialView() {
